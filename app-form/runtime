@@ -1,0 +1,766 @@
+
+(function(){
+  'use strict';
+  if (window.__esolverPrivateRuntimeLoaded) return;
+  window.__esolverPrivateRuntimeLoaded = true;
+
+  var cfg = {"defaultMethod":"COD","codLabel":"Place Order","prepaidLabel":"Pay Now","methods":[{"value":"BKASH","label":"bKash","actionLabel":"Pay with bKash","accent":"#E2136E","marks":["bkash"],"logoUrl":""},{"value":"SSLCOMMERZ","label":"SSLCommerz (Cards, Banks, MFS)","actionLabel":"Pay with SSLCommerz (Cards, Banks, MFS)","accent":"#0D73BB","marks":["card","visa","mastercard","mfs"],"logoUrl":""}],"policy":{"enabled":false,"multiple":false,"mode":"PERCENTAGE","percentage":20,"targeted":false},"advanceDiscount":{"enabled":false,"headline":""},"payHopPath":"/apps/esolver-cod-form/pay"};
+  var selected = String(cfg.defaultMethod || 'COD');
+  var redirecting = false;
+  var gatewayClickInProgress = false;
+  var STYLE_ID = 'esolver-runtime-style';
+  var GROUP_CLASS = 'esolver-runtime-gateways';
+  var BUTTON_CLASS = 'esolver-runtime-gateway-btn';
+  var NOTE_CLASS = 'esolver-runtime-payment-note';
+  var BUTTON_SELECTOR = '#submit-btn,#ebd-place,.eop-submit';
+  var LEGACY_PAYNOW_SELECTOR = '#esolver-cod-paynow-btn,#ebd-paynow';
+
+  // ── Choice mode ─────────────────────────────────────────────────────────
+  // A checkout that renders its own payment list gets the online methods as
+  // rows INSIDE that list, beside Cash on delivery, with one action button
+  // whose wording follows the selection. A checkout with no such list keeps
+  // the stacked gateway buttons, so the surfaces that never had a payment list
+  // are untouched.
+  var PAY_LIST_SELECTOR = '.ebd-payment-list';
+  var CHOICE_CLASS = 'ebd-pay-choice';
+  var CHOICE_FLAG = 'data-esolver-runtime-pay';
+  var NOTE_IN_LIST_CLASS = 'esolver-runtime-list-note';
+
+  function payListIn(root) {
+    if (!root) return null;
+    if (root.matches && root.matches(PAY_LIST_SELECTOR)) return root;
+    return root.querySelector ? root.querySelector(PAY_LIST_SELECTOR) : null;
+  }
+
+  /** True once this page has shown the methods as choices rather than buttons. */
+  function choiceMode() {
+    return !!payListIn(document);
+  }
+
+  function onlineMethods(){
+    return Array.isArray(cfg.methods) ? cfg.methods : [];
+  }
+
+  function methodByValue(value){
+    var methods=onlineMethods();
+    for (var i=0;i<methods.length;i++) {
+      if (String(methods[i].value)===String(value)) return methods[i];
+    }
+    return null;
+  }
+
+  function policyText(){
+    if (!cfg.policy || !cfg.policy.enabled) return '';
+    return 'Cash on Delivery may require an advance for eligible orders. Select COD and continue to review it. Choosing an online gateway here pays the full checkout total.';
+  }
+
+  function discountText(){
+    // Composed on the server so one offer or many produce one honest line.
+    var offer=cfg.advanceDiscount;
+    return offer && offer.enabled ? String(offer.headline || '') : '';
+  }
+
+  function ensureStyle(){
+    if (document.getElementById(STYLE_ID)) return;
+    var s=document.createElement('style');
+    s.id=STYLE_ID;
+    s.textContent='.'+CHOICE_CLASS+'['+CHOICE_FLAG+'] .esolver-runtime-pay-mark{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex-wrap:nowrap}.esolver-runtime-mark{display:block;flex:0 0 auto;height:24px;width:auto}.esolver-runtime-mark--bkash{height:32px}.esolver-runtime-pay-logo{display:block;max-height:26px;max-width:120px;width:auto;height:auto;object-fit:contain}@media(max-width:420px){.'+CHOICE_CLASS+'['+CHOICE_FLAG+'] .esolver-runtime-pay-mark{gap:4px}.esolver-runtime-mark{height:20px}.esolver-runtime-mark--bkash{height:27px}}.'+NOTE_IN_LIST_CLASS+'{margin:2px 2px 0;font:inherit;font-size:12px;line-height:1.45;color:#6b7280}.'+GROUP_CLASS+'{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0 0;width:100%}.'+GROUP_CLASS+'[data-count="2"]{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.'+BUTTON_CLASS+'{appearance:none;-webkit-appearance:none;width:100%;min-height:56px;border:0;border-radius:12px;padding:13px 14px;color:#fff;font:inherit;font-size:16px;font-weight:800;line-height:1.2;text-align:center;cursor:pointer;box-shadow:none;transition:filter .15s ease,transform .08s ease,opacity .15s ease}.'+BUTTON_CLASS+':hover{filter:brightness(.96)}.'+BUTTON_CLASS+':active{transform:translateY(1px)}.'+BUTTON_CLASS+':disabled{cursor:not-allowed;opacity:.65}.'+NOTE_CLASS+'{grid-column:1/-1;margin:0 2px 2px;font:inherit;font-size:12px;line-height:1.45;color:#6b7280;text-align:center}@media(max-width:420px){.'+GROUP_CLASS+'[data-count="2"]{grid-template-columns:1fr}.'+BUTTON_CLASS+'{min-height:52px;font-size:15px}}';
+    (document.head||document.documentElement).appendChild(s);
+  }
+
+  // ── Payment choices ─────────────────────────────────────────────────────
+  function actionLabelFor(value){
+    if (String(value) === 'COD') return String(cfg.codLabel || '') || 'Place Order';
+    var method = methodByValue(value);
+    // The merchant's configured pay wording, with the gateway's own action
+    // label as the fallback so the button is never blank.
+    return String(cfg.prepaidLabel || '') ||
+      (method && method.actionLabel) ||
+      'Pay Now';
+  }
+
+  /** Re-label every action button for the current selection. */
+  function syncActionButtons(){
+    if (redirecting) return;
+    document.querySelectorAll(BUTTON_SELECTOR).forEach(function(button){
+      if (button.__esolverRuntimeBusy) return;
+      var next = actionLabelFor(selected);
+      if (button.textContent !== next) button.textContent = next;
+    });
+  }
+
+  // ── Cash on delivery blocked for this cart ──────────────────────────────
+  // A checkout may tell the runtime that COD does not apply to the cart as it
+  // stands (today: the Digital products rule says this cart is paid first).
+  // The checkout PROVIDES the answer through a function, so the runtime can
+  // ask whenever it repaints — including when it finishes loading after the
+  // checkout has already rendered. The server enforces the same rule.
+  function codBlock(){
+    try {
+      var provider = window.__esolverCodBlockProvider;
+      if (typeof provider !== 'function') return null;
+      var answer = provider();
+      return answer && answer.blocked && onlineMethods().length ? answer : null;
+    } catch (e) { return null; }
+  }
+
+  var CODBLOCK_NOTE_CLASS = 'esolver-runtime-codblock-note';
+  function syncCodBlock(){
+    var block = codBlock();
+    document.querySelectorAll('.' + CHOICE_CLASS + ':not([' + CHOICE_FLAG + '])').forEach(function(row){
+      row.style.display = block ? 'none' : '';
+      if (block) row.setAttribute('aria-hidden', 'true'); else row.removeAttribute('aria-hidden');
+    });
+    document.querySelectorAll(PAY_LIST_SELECTOR).forEach(function(list){
+      var note = list.querySelector('.' + CODBLOCK_NOTE_CLASS);
+      if (block && block.note) {
+        if (!note) {
+          note = document.createElement('p');
+          note.className = NOTE_IN_LIST_CLASS + ' ' + CODBLOCK_NOTE_CLASS;
+          note.setAttribute('role', 'note');
+          list.insertBefore(note, list.firstChild);
+        }
+        if (note.textContent !== String(block.note)) note.textContent = String(block.note);
+      } else if (note) {
+        note.remove();
+      }
+    });
+    // Never leave a hidden method selected.
+    if (block && String(selected) === 'COD') {
+      var first = onlineMethods()[0];
+      if (first) applySelection(first.value);
+    }
+  }
+
+  /** Reflect the current selection on every rendered choice row. */
+  function syncChoiceState(){
+    document.querySelectorAll('.' + CHOICE_CLASS).forEach(function(row){
+      var input = row.querySelector('input[type="radio"]');
+      if (!input) return;
+      var isOn = String(input.value) === String(selected);
+      input.checked = isOn;
+      row.classList.toggle('is-selected', isOn);
+    });
+  }
+
+  function applySelection(value){
+    var next = String(value || 'COD');
+    // Only a method this page actually offers can be chosen.
+    if (next !== 'COD' && !methodByValue(next)) next = 'COD';
+    // While COD is blocked for this cart, it can't be picked back.
+    if (next === 'COD' && codBlock()) {
+      var firstOnline = onlineMethods()[0];
+      if (firstOnline) next = String(firstOnline.value);
+    }
+    selected = next;
+
+    // Changing method means the shopper is no longer mid-submit, so any
+    // leftover "Preparing payment…" state is cleared rather than left stuck on
+    // the button if an earlier attempt ended without a reset.
+    if (!redirecting) {
+      document.querySelectorAll(BUTTON_SELECTOR).forEach(function(button){
+        button.__esolverRuntimeBusy = false;
+        button.disabled = false;
+      });
+    }
+
+    syncChoiceState();
+    syncActionButtons();
+    announceSelection();
+  }
+
+  // ── Tell the checkout which method is selected ──────────────────────────
+  // The public checkout bundles listen for this to preview the prepaid offer:
+  // an online method shows its free delivery / money off in the summary and
+  // the reduced total, and Cash on delivery shows the ordinary total again.
+  // Only the method string crosses over; the saving itself is quoted by the
+  // server. Fired once per actual change, so re-renders cost nothing.
+  var announcedMethod = null;
+  function announceSelection(){
+    var method = String(selected || 'COD').toUpperCase();
+    if (method === announcedMethod) return;
+    announcedMethod = method;
+    try {
+      document.dispatchEvent(new CustomEvent('esolver:payment-method', { detail: { method: method } }));
+    } catch (e) {
+      // A display hint must never break payment selection.
+    }
+  }
+
+  // ── Acceptance marks on a payment row ───────────────────────────────────
+  // Drawn as vectors rather than bundled images so they stay crisp at any
+  // density. Mastercard's mark is exact geometry (two overlapping discs);
+  // VISA and MFS are wordmark badges in the right brand colours; bKash is a
+  // wordmark badge too, because its logo is a specific piece of artwork that
+  // belongs to bKash. A merchant who has been given the official bird can
+  // point at it from the design page and that image replaces the whole strip.
+  var MARKS = {
+    card: function(){
+      return '<svg class="esolver-runtime-mark" viewBox="0 0 40 26" width="36" height="24" ' +
+        'role="img" aria-label="Card" focusable="false">' +
+        '<rect x="0.75" y="0.75" width="38.5" height="24.5" rx="4.25" fill="#fff" stroke="#d6dae1" stroke-width="1.5"/>' +
+        '<rect x="4" y="9" width="32" height="3.4" fill="#99a2ae"/>' +
+        '<rect x="4" y="16" width="11" height="2.6" rx="1.3" fill="#c2c8d2"/>' +
+        '</svg>';
+    },
+    visa: function(){
+      return '<svg class="esolver-runtime-mark" viewBox="0 0 40 26" width="36" height="24" ' +
+        'role="img" aria-label="Visa" focusable="false">' +
+        '<rect width="40" height="26" rx="4.5" fill="#1434CB"/>' +
+        '<text x="20" y="17.6" text-anchor="middle" fill="#fff" ' +
+        'font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" ' +
+        'font-style="italic" letter-spacing="0.6">VISA</text>' +
+        '</svg>';
+    },
+    mastercard: function(){
+      // Two equal discs overlapping by half a radius, the overlap rendered in
+      // the darker blend — the mark's actual construction.
+      return '<svg class="esolver-runtime-mark" viewBox="0 0 40 26" width="36" height="24" ' +
+        'role="img" aria-label="Mastercard" focusable="false">' +
+        '<rect width="40" height="26" rx="4.5" fill="#111"/>' +
+        '<circle cx="16.4" cy="13" r="7.1" fill="#EB001B"/>' +
+        '<circle cx="23.6" cy="13" r="7.1" fill="#F79E1B"/>' +
+        '<path d="M20 7.65a7.09 7.09 0 0 0 0 10.7 7.09 7.09 0 0 0 0-10.7Z" fill="#FF5F00"/>' +
+        '</svg>';
+    },
+    mfs: function(){
+      return '<svg class="esolver-runtime-mark" viewBox="0 0 46 26" width="42" height="24" ' +
+        'role="img" aria-label="Mobile financial services" focusable="false">' +
+        '<rect width="46" height="26" rx="4.5" fill="#E2136E"/>' +
+        '<rect x="6" y="8.4" width="11.6" height="9.2" rx="2" fill="none" stroke="#fff" stroke-width="1.5"/>' +
+        '<circle cx="14.6" cy="13" r="1.15" fill="#fff"/>' +
+        '<text x="31" y="17.4" text-anchor="middle" fill="#fff" ' +
+        'font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="700" ' +
+        'letter-spacing="0.4">MFS</text>' +
+        '</svg>';
+    },
+    bkash: function(){
+      // The bKash bird, supplied by the merchant and vectorised from their
+      // artwork: three flat facet colours, 86 points, ~0.7 KB. Drawn rather
+      // than linked so it needs no asset hosting and stays sharp at any
+      // density. A merchant who prefers their own file can still override it
+      // from the design page.
+      return '<svg class="esolver-runtime-mark esolver-runtime-mark--bkash" ' +
+        'viewBox="0 0 426 404" width="34" height="32" ' +
+        'role="img" aria-label="bKash" focusable="false">' +
+        '<path fill="#E2136E" d="M181 306L178 302L154 195L180 305L342 223L341 221L339 223L163 194L154 194L200 26L202 26L343 222ZM214 296L214 294L216 294ZM219 294L217 294L217 292L222 290L344 229L340 245ZM349 221L337 205L350 220L357 198ZM336 204L293 143L332 136L298 142L294 145ZM358 196L383 128L354 132L383 127ZM149 190L2 3L149 190L196 26L195 24L184 22L196 24ZM400 166L376 166L389 129L426 164L425 166ZM180 22L18 2L2 1L2 3L2 -0Z"/><path fill="#D12053" d="M93 404L92 402L144 218L149 201L151 201L180 333ZM93 403L180 333L150 203ZM181 305L179 304L155 193L316 219L339 223L341 221L342 223ZM349 220L294 144L383 128ZM149 189L2 1L195 24ZM78 107L-0 35L0 33L21 33ZM73 102L21 34L1 34Z"/><path fill="#9E1638" d="M93 403L150 203L180 333ZM73 102L1 34L21 34Z"/>' +
+        '</svg>';
+    },
+  };
+
+  function marksHtml(list){
+    var names = Array.isArray(list) && list.length ? list : ['card'];
+    var out = '';
+    for (var i = 0; i < names.length; i++) {
+      var draw = MARKS[names[i]];
+      if (draw) out += draw();
+    }
+    return out;
+  }
+
+  function paymentMark(method){
+    var mark = document.createElement('span');
+    mark.className = 'esolver-runtime-pay-mark';
+
+    var logo = String(method.logoUrl || '').trim();
+    if (logo) {
+      var img = document.createElement('img');
+      img.src = logo;
+      img.alt = '';
+      img.setAttribute('aria-hidden', 'true');
+      img.className = 'esolver-runtime-pay-logo';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      // A logo that fails to load must not leave an empty hole in the row, so
+      // the built-in marks take over.
+      img.addEventListener('error', function(){
+        mark.innerHTML = marksHtml(method.marks);
+      });
+      mark.appendChild(img);
+      return mark;
+    }
+
+    mark.innerHTML = marksHtml(method.marks);
+    return mark;
+  }
+
+  function choiceRow(method){
+    var row = document.createElement('label');
+    row.className = CHOICE_CLASS;
+    row.setAttribute(CHOICE_FLAG, String(method.value));
+
+    var input = document.createElement('input');
+    input.type = 'radio';
+    // Shares the checkout's own radio group, so picking a gateway clears Cash
+    // on delivery and vice versa without any extra bookkeeping.
+    input.name = 'ebd-payment';
+    input.value = String(method.value);
+
+    var dot = document.createElement('span');
+    dot.className = 'ebd-radio-dot';
+
+    var copy = document.createElement('span');
+    copy.className = 'ebd-pay-copy';
+
+    var name = document.createElement('span');
+    name.className = 'ebd-pay-name';
+    name.textContent = String(method.label || method.value);
+    copy.appendChild(name);
+
+    var mark = paymentMark(method);
+
+    row.appendChild(input);
+    row.appendChild(dot);
+    row.appendChild(copy);
+    row.appendChild(mark);
+
+    row.addEventListener('change', function(){ applySelection(method.value); });
+    // A click anywhere on the row selects it, matching the COD row.
+    row.addEventListener('click', function(){ applySelection(method.value); });
+
+    return row;
+  }
+
+  function injectPaymentChoices(list){
+    if (!list) return;
+
+    var methods = onlineMethods();
+    if (!methods.length) return;
+
+    // Already mounted on this freshly rendered list.
+    if (list.querySelector('[' + CHOICE_FLAG + ']')) {
+      syncChoiceState();
+      syncCodBlock();
+      announceSelection();
+      return;
+    }
+
+    // Online methods lead, with Cash on delivery left where the checkout put
+    // it, which is the order the merchant sees in the admin.
+    var first = list.firstElementChild;
+    methods.forEach(function(method){
+      var row = choiceRow(method);
+      if (first) list.insertBefore(row, first);
+      else list.appendChild(row);
+    });
+
+    // The COD row owns no change handler of its own, so the shopper switching
+    // back has to be heard here.
+    list.querySelectorAll('.' + CHOICE_CLASS + ':not([' + CHOICE_FLAG + '])').forEach(function(row){
+      if (row.__esolverRuntimeBound) return;
+      row.__esolverRuntimeBound = true;
+      var input = row.querySelector('input[type="radio"]');
+      var value = input ? input.value : 'COD';
+      row.addEventListener('change', function(){ applySelection(value); });
+      row.addEventListener('click', function(){ applySelection(value); });
+    });
+
+    var notes = [discountText(), policyText()].filter(Boolean);
+    if (notes.length && !list.querySelector('.' + NOTE_IN_LIST_CLASS)) {
+      var noteEl = document.createElement('p');
+      noteEl.className = NOTE_IN_LIST_CLASS;
+      noteEl.textContent = notes.join(' ');
+      list.appendChild(noteEl);
+    }
+
+    syncChoiceState();
+    syncCodBlock();
+    syncActionButtons();
+    // The merchant may preselect an online method, so the checkout must hear
+    // the opening selection too, not only later clicks.
+    announceSelection();
+  }
+
+  function setGatewayButtonsDisabled(disabled, text){
+    document.querySelectorAll('.'+BUTTON_CLASS).forEach(function(button){
+      button.disabled=!!disabled;
+      if (text) {
+        if (!button.__esolverRuntimeText) button.__esolverRuntimeText=button.textContent || '';
+        button.textContent=text;
+      } else if (button.__esolverRuntimeText) {
+        button.textContent=button.__esolverRuntimeText;
+      }
+    });
+
+    // In choice mode there is one action button rather than a row of gateway
+    // buttons, so the progress wording belongs on it.
+    if (!choiceMode()) return;
+    document.querySelectorAll(BUTTON_SELECTOR).forEach(function(button){
+      button.disabled=!!disabled;
+      if (text) {
+        button.__esolverRuntimeBusy=true;
+        button.textContent=text;
+      } else {
+        button.__esolverRuntimeBusy=false;
+        button.textContent=actionLabelFor(selected);
+      }
+    });
+  }
+
+  function nearestCodButton(group){
+    if (!group || !group.parentNode) return null;
+    var owner=group.getAttribute('data-owner');
+    if (owner) {
+      var byOwner=document.querySelector('[data-esolver-runtime-owner="'+owner+'"]');
+      if (byOwner) return byOwner;
+    }
+    var prev=group.previousElementSibling;
+    return prev && prev.matches && prev.matches(BUTTON_SELECTOR) ? prev : null;
+  }
+
+  function triggerGatewayPayment(methodValue, gatewayButton){
+    var method=methodByValue(methodValue);
+    if (!method || redirecting) return;
+    var group=gatewayButton && gatewayButton.closest ? gatewayButton.closest('.'+GROUP_CLASS) : null;
+    var codButton=nearestCodButton(group);
+    if (!codButton || codButton.disabled) return;
+
+    selected=String(method.value);
+    gatewayClickInProgress=true;
+    try {
+      codButton.click();
+    } finally {
+      // click() dispatch is synchronous, but the actual checkout handler may
+      // await validation/upsells before decoratePayload runs. Keep selected
+      // on the gateway method; only this flag can be cleared immediately.
+      gatewayClickInProgress=false;
+    }
+  }
+
+  function createGroup(codButton){
+    if (!codButton || !codButton.parentNode) return;
+    if (codButton.nextElementSibling && codButton.nextElementSibling.classList && codButton.nextElementSibling.classList.contains(GROUP_CLASS)) return;
+
+    var owner=codButton.getAttribute('data-esolver-runtime-owner');
+    if (!owner) {
+      owner='rt-'+Math.random().toString(36).slice(2,10);
+      codButton.setAttribute('data-esolver-runtime-owner',owner);
+    }
+
+    var methods=onlineMethods();
+    if (!methods.length) return;
+
+    var group=document.createElement('div');
+    group.className=GROUP_CLASS;
+    group.setAttribute('data-esolver-runtime','1');
+    group.setAttribute('data-owner',owner);
+    group.setAttribute('data-count',String(Math.min(2,methods.length)));
+
+    methods.forEach(function(method){
+      var button=document.createElement('button');
+      button.type='button';
+      button.className=BUTTON_CLASS;
+      button.setAttribute('data-payment-method',String(method.value));
+      button.textContent=method.actionLabel || ('Pay with '+(method.label || ''));
+      button.__esolverRuntimeText=button.textContent;
+      button.style.background=method.accent || '#111827';
+      button.style.backgroundColor=method.accent || '#111827';
+      button.addEventListener('click',function(event){
+        event.preventDefault();
+        event.stopPropagation();
+        triggerGatewayPayment(method.value,button);
+      });
+      group.appendChild(button);
+    });
+
+    var notes=[discountText(),policyText()].filter(Boolean);
+    if (notes.length) {
+      var noteEl=document.createElement('p');
+      noteEl.className=NOTE_CLASS;
+      noteEl.textContent=notes.join(' ');
+      group.appendChild(noteEl);
+    }
+
+    if (codButton.nextSibling) codButton.parentNode.insertBefore(group,codButton.nextSibling);
+    else codButton.parentNode.appendChild(group);
+  }
+
+  function injectGatewayButtons(scope){
+    ensureStyle();
+    var root=scope && scope.querySelectorAll ? scope : document;
+
+    // Mount synchronously inside the checkout renderer whenever possible. This
+    // keeps the payment UI and the action button in one browser paint instead
+    // of briefly showing one without the other after an innerHTML re-render.
+    var list = payListIn(root) || payListIn(document);
+    if (list) {
+      // This checkout renders its own payment list, so the online methods join
+      // it as choices and the stacked gateway buttons are not created at all.
+      injectPaymentChoices(list);
+      syncActionButtons();
+    } else {
+      if (root.matches && root.matches(BUTTON_SELECTOR)) createGroup(root);
+      root.querySelectorAll(BUTTON_SELECTOR).forEach(function(button){
+        createGroup(button);
+      });
+    }
+
+    // This is the public app's generic Shopify-checkout Pay Now control. The
+    // entitled payment runtime adds its own online gateway buttons beside the
+    // dedicated COD button, so the old generic control would be a third,
+    // conflicting payment path.
+    root.querySelectorAll(LEGACY_PAYNOW_SELECTOR).forEach(function(button){
+      if (!button) return;
+      button.hidden=true;
+      button.setAttribute('aria-hidden','true');
+    });
+  }
+
+  // A normal shopper click on the existing button always means COD. This is
+  // deliberately capture-phase so a previous gateway attempt can never leave
+  // the COD button "stuck" on an online method. A gateway button sets the
+  // one-shot flag while it programmatically invokes the same validated submit
+  // handler.
+  document.addEventListener('click',function(event){
+    var target=event.target && event.target.closest ? event.target.closest(BUTTON_SELECTOR) : null;
+    if (!target) return;
+
+    // In choice mode the radio IS the answer, so pressing the action button
+    // must honour it rather than snapping back to Cash on delivery.
+    if (choiceMode()) return;
+
+    if (!gatewayClickInProgress) {
+      selected='COD';
+      if (!redirecting) setGatewayButtonsDisabled(false);
+    }
+  },true);
+
+  var advancePrompt = null;
+  function handleAdvanceRequired(body, payload, endpoint){
+    if (!body || body.code !== 'ADVANCE_REQUIRED' || String(payload.paymentMethod || 'COD') !== 'COD') return Promise.resolve(false);
+    if (advancePrompt) return advancePrompt;
+    advancePrompt = new Promise(function(resolve){
+      var previousFocus=document.activeElement;
+      var dialog=document.createElement('dialog');
+      dialog.setAttribute('aria-label','Cash on Delivery advance payment');
+      dialog.style.cssText='box-sizing:border-box;width:calc(100% - 28px);max-width:500px;max-height:90vh;overflow:auto;border:1px solid #dbe5e0;border-radius:22px;padding:28px;background:#fff;color:#172f3a;box-shadow:0 24px 80px #0005;font:16px/1.5 system-ui,sans-serif;';
+      var style=document.createElement('style');
+      style.textContent='dialog[data-esolver-advance]::backdrop{background:rgba(15,35,45,.55)}dialog[data-esolver-advance] button:focus-visible{outline:3px solid #40b897;outline-offset:3px}';
+      dialog.setAttribute('data-esolver-advance','');
+      dialog.appendChild(style);
+      function text(tag,value,css){var el=document.createElement(tag);el.textContent=value;if(css)el.style.cssText=css;dialog.appendChild(el);return el;}
+      var close=text('button','×','float:right;background:white;border:1px solid #b7ccc3;border-radius:10px;padding:4px 12px;font-size:25px;cursor:pointer');
+      close.type='button';close.setAttribute('aria-label','Return to checkout');
+      text('p','CASH ON DELIVERY','color:#087653;font-size:12px;font-weight:700;letter-spacing:1px;margin:0 0 12px');
+      text('h2','A small advance to confirm your order','font-size:26px;line-height:1.2;margin:0 35px 12px 0');
+      text('p','This order requires an advance payment. Pay the amount below now and the remaining balance on delivery.','color:#536b76;margin:0 0 20px');
+      var amount=text('div','','background:#edf8f2;border-radius:16px;text-align:center;padding:20px;font-size:32px;font-weight:800');
+      var balance=text('p','','color:#536b76');
+      var total=text('p','','color:#536b76');
+      var status=text('p','','color:#b42318;font-size:14px');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+      var choices=document.createElement('div');choices.style.cssText='display:grid;gap:10px';dialog.appendChild(choices);choices.setAttribute('role','radiogroup');choices.setAttribute('aria-label','Payment gateway');
+      var proceed=text('button','Proceed to payment →','width:100%;border:0;border-radius:9px;background:#087653;color:white;padding:16px;font:700 17px system-ui;cursor:pointer');proceed.type='button';
+      text('p','Your order will be confirmed after successful payment.','text-align:center;font-size:13px;color:#6b7e87;margin-bottom:0');
+      var quote=body.params||{},busy=false,chosenMethod=null;
+      proceed.disabled=true;
+      function money(value){return Number(value||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})+' '+String(quote.currency||'BDT');}
+      function paint(){amount.textContent=money(quote.amount);balance.textContent='Remaining on delivery: '+money(quote.balance);total.textContent='Order total: '+money(quote.total);}
+      function finish(){if(busy)return;try{dialog.close();}catch(e){}dialog.remove();advancePrompt=null;setGatewayButtonsDisabled(false);try{previousFocus.focus();}catch(e){}resolve(true);}
+      close.onclick=finish;
+      dialog.addEventListener('cancel',function(e){e.preventDefault();finish();});
+      var methods=onlineMethods();
+      if(!methods.length){proceed.disabled=true;status.textContent='No online payment method is currently available. Please contact the store.';}
+      methods.forEach(function(method){
+        var row=document.createElement('label');
+        row.style.cssText='display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;border:1px solid #c9dad2;border-radius:9px;padding:14px;background:#fff;color:#172f3a;font:700 16px system-ui;cursor:pointer';
+        var radio=document.createElement('input');radio.type='radio';radio.name='esolver-advance-gateway';radio.value=String(method.value);
+        radio.style.cssText='width:18px;height:18px;margin:0;accent-color:#087653';
+        var label=document.createElement('span');label.textContent=method.label;
+        row.appendChild(radio);row.appendChild(label);choices.appendChild(row);
+        radio.onchange=function(){
+          if(busy || !radio.checked)return;
+          chosenMethod=method;
+          choices.querySelectorAll('input').forEach(function(input){
+            input.checked=input===radio;
+            input.parentNode.style.borderColor=input.checked?'#087653':'#c9dad2';
+            input.parentNode.style.background=input.checked?'#edf8f2':'#fff';
+          });
+          proceed.disabled=false;
+        };
+      });
+      proceed.onclick=async function(){
+          if(busy || !chosenMethod)return;
+          var method=chosenMethod;
+          busy=true;close.disabled=true;proceed.disabled=true;proceed.textContent='Preparing payment…';status.textContent='Preparing secure payment…';
+          choices.querySelectorAll('input').forEach(function(input){input.disabled=true;});
+          var controller=new AbortController(),timer=setTimeout(function(){controller.abort();},30000);
+          try{
+            var sent=Object.assign({},payload,{paymentMethod:method.value,codAdvance:true,codAdvanceAmount:Number(quote.amount),codAdvanceTotal:Number(quote.total)});
+            var response=await fetch(endpoint,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(sent),signal:controller.signal});
+            var result=await response.json();
+            if(result && result.code==='ADVANCE_REQUIRED'){
+              quote=result.params||{};paint();
+              status.textContent='The order amount changed. Please review the updated advance before continuing.';return;
+            }
+            if(!response.ok || !result || result.ok===false)throw new Error(result&&result.message||'Payment could not be started. Please try again.');
+            selected=String(method.value);
+            if(redirectIfNeeded(result)){resolve(true);return;}
+            throw new Error('Secure payment could not be started. Please try again.');
+          }catch(error){selected='COD';status.textContent=error&&error.name==='AbortError'?'Connection interrupted. Retry with the same gateway to resume this payment.':(error&&error.message||'Payment could not be started. Please try again.');}
+          finally{
+            clearTimeout(timer);
+            if(!redirecting){
+              busy=false;close.disabled=false;proceed.disabled=!chosenMethod;proceed.textContent='Proceed to payment →';
+              choices.querySelectorAll('input').forEach(function(input){input.disabled=false;});
+            }
+          }
+      };
+      paint();document.body.appendChild(dialog);
+      // Old cached checkout CSS hides unknown body children with !important.
+      // Keep this dialog visible even during a backend/extension rollout.
+      dialog.style.setProperty('display','block','important');
+      dialog.style.setProperty('visibility','visible','important');
+      dialog.style.setProperty('opacity','1','important');
+      dialog.style.setProperty('pointer-events','auto','important');
+      try { if(typeof dialog.showModal==='function') dialog.showModal(); } catch(e) {}
+      if(!dialog.open){dialog.setAttribute('open','');dialog.style.position='fixed';dialog.style.top='5vh';dialog.style.zIndex='2147483647';}
+      var firstRadio=choices.querySelector('input');
+      if(firstRadio)firstRadio.focus();else close.focus();
+    });
+    return advancePrompt;
+  }
+
+  function decoratePayload(payload){
+    if (!payload || typeof payload!=='object' || Array.isArray(payload)) return payload;
+    delete payload.codAdvance;
+    delete payload.codAdvanceAmount;
+    delete payload.codAdvanceTotal;
+    payload.paymentMethod=selected || 'COD';
+    if (String(payload.paymentMethod)!=='COD') setGatewayButtonsDisabled(true,'Preparing payment…');
+    return payload;
+  }
+
+  function redirectIfNeeded(body){
+    if (String(selected)==='COD') {
+      setGatewayButtonsDisabled(false);
+      return false;
+    }
+
+    var data=body&&body.data&&typeof body.data==='object' ? body.data : body;
+    var redirect=data&&data.paymentRedirectUrl;
+    if (!redirect) {
+      if (!choiceMode()) selected='COD';
+      setGatewayButtonsDisabled(false);
+      throw new Error('Secure payment could not be started. Please try again.');
+    }
+
+    var target;
+    try { target=new URL(String(redirect),window.location.href); }
+    catch(e) {
+      if (!choiceMode()) selected='COD';
+      setGatewayButtonsDisabled(false);
+      throw new Error('Secure payment could not be started. Please try again.');
+    }
+    if (target.protocol!=='https:' && target.protocol!=='http:') {
+      if (!choiceMode()) selected='COD';
+      setGatewayButtonsDisabled(false);
+      throw new Error('Secure payment could not be started. Please try again.');
+    }
+
+    redirecting=true;
+    setGatewayButtonsDisabled(true,'Redirecting to payment…');
+
+    // Prefer a hop on the STORE'S OWN domain. Navigating straight to the
+    // gateway triggers Shopify's "Are you sure you want to leave <shop>?"
+    // interstitial, which fires for any script that sends a shopper off-domain
+    // and which the merchant cannot disable or allowlist. A same-domain path is
+    // exempt, and the hop forwards to the gateway server-side.
+    var txId = data && data.transactionId ? String(data.transactionId) : '';
+    var hopPath = cfg && cfg.payHopPath ? String(cfg.payHopPath) : '';
+    var hopHref = '';
+
+    if (txId && hopPath) {
+      try {
+        var hop = new URL(hopPath, window.location.origin);
+        // Same-origin only. If anything ever made payHopPath absolute and
+        // off-site, using it would reintroduce the very problem it solves.
+        if (hop.origin === window.location.origin) {
+          hop.searchParams.set('tx', txId);
+          hopHref = hop.href;
+        }
+      } catch (e) { hopHref = ''; }
+    }
+
+    if (!hopHref) {
+      // No usable hop: go direct. The interstitial is survivable; a shopper
+      // stuck on a dead checkout is not.
+      window.location.assign(target.href);
+      return true;
+    }
+
+    // Safety net. If the hop fails to take over — route missing after a partial
+    // deploy, proxy misconfigured, network blip — this page is still here when
+    // the timer fires, so fall back to the direct gateway URL. On a successful
+    // navigation the page unloads and the timer dies with it, so this can never
+    // double-navigate a shopper who is already on their way to bKash.
+    try {
+      var fallbackTimer = window.setTimeout(function(){
+        window.location.assign(target.href);
+      }, 6000);
+
+      // Cancel the net the moment this page goes away. Without this a shopper
+      // who presses Back from the gateway can land on a bfcache-restored page
+      // whose stale timer immediately throws them forward to bKash again.
+      window.addEventListener('pagehide', function(){
+        try { window.clearTimeout(fallbackTimer); } catch (e) {}
+      }, { once: true });
+    } catch (e) {}
+
+    window.location.assign(hopHref);
+    return true;
+  }
+
+  function resetAfterFailure(){
+    if (redirecting) return;
+    // In choice mode the shopper's selection is visible on screen, so silently
+    // switching it to Cash on delivery would contradict what they can see —
+    // and a retry should retry the method they actually picked.
+    if (!choiceMode()) selected='COD';
+    setGatewayButtonsDisabled(false);
+  }
+
+  // Generic contract only. The public checkout bundles contain no gateway
+  // names, gateway styling, merchant payment policy, or credential logic.
+  window.__esolverCheckoutRuntime = {
+    mount: function(scope){ injectGatewayButtons(scope || document); },
+    decoratePayload: decoratePayload,
+    handleAdvanceRequired: handleAdvanceRequired,
+    getSelectedPaymentMethod: function(){ return selected || 'COD'; },
+    // Pick an online method on the shopper's behalf (e.g. from the digital-
+    // order dialog). Only a method this page offers can be chosen.
+    selectPaymentMethod: function(value){
+      if (!methodByValue(value)) return false;
+      applySelection(value);
+      return String(selected) === String(value);
+    },
+    redirectIfNeeded: redirectIfNeeded,
+    resetAfterFailure: resetAfterFailure,
+    isRedirecting: function(){ return redirecting; }
+  };
+
+  injectGatewayButtons(document);
+  if ('MutationObserver' in window) {
+    var queued=false;
+    var flush=function(){
+      queued=false;
+      injectGatewayButtons(document);
+    };
+    new MutationObserver(function(mutations){
+      // Public checkout renderers call runtime.mount() synchronously. This
+      // observer is only a fallback for late/dynamic DOM created by themes.
+      // Use a microtask, never a timer, so a rebuilt action row is restored
+      // before the browser's next paint and cannot visibly blink.
+      var relevant=false;
+      for (var i=0;i<mutations.length;i++) {
+        if (mutations[i] && mutations[i].addedNodes && mutations[i].addedNodes.length) {
+          relevant=true; break;
+        }
+      }
+      if (!relevant || queued) return;
+      queued=true;
+      if (typeof queueMicrotask==='function') queueMicrotask(flush);
+      else Promise.resolve().then(flush);
+    }).observe(document.documentElement,{childList:true,subtree:true});
+  }
+})();
+
