@@ -1,30 +1,52 @@
-# Splayd Storefront Snapshot
+# VELUSH — Premium Clothing Store
 
-> **Repository note:** This repository is named `velush`, but the uploaded storefront files currently identify the website as **Splayd**. The homepage title, Open Graph metadata, logo references, and canonical URL point to [https://splayd.com.bd/](https://splayd.com.bd/). Confirm the intended brand before treating this repository as the final VELUSH website.
+> A luxury-minimal e-commerce storefront for VELUSH, a Bangladesh-based clothing brand.
 
-## Overview
+## Brand direction
 
-This repository currently contains a captured Shopify storefront homepage and a collection of supporting theme and app assets. It is best treated as a **storefront snapshot / reference export**, not as a complete, independently deployable e-commerce application or a complete Shopify theme source package.
+VELUSH is focused on premium everyday clothing with a clean, refined presentation. The website's visual direction is:
 
-The captured homepage includes:
-- A Splayd-branded storefront with a winter-focused promotional section.
-- Featured and popular product sections, category navigation, and product cards.
-- Links to product pages, collection pages, the shopping cart, and customer account routes.
-- Informational pages such as About Us, Contact Us, FAQ, and Our Outlets.
-- Links to shipping, refund, privacy, and terms policies.
+- **Style:** Luxury Minimal
+- **Primary palette:** White, black, and restrained metallic-silver accents
+- **Brand identity:** The VELUSH angular silver "V" emblem and spaced wordmark
+- **Photography:** Editorial fashion imagery, clean product photography, and full-width campaign banners
+- **Product focus:** T-shirts, polo shirts, shirts, sweatshirts, hoodies, and future clothing collections
+- **Market:** Bangladesh
+- **Currency:** BDT (৳)
 
-The captured HTML contains **842 distinct product URL paths** and **22 distinct collection URL paths**. These are links found in the uploaded homepage markup; they should not be treated as a verified count of currently active products or collections in the live store.
+## Project goals
 
-## Technology and integrations visible in the upload
+The goal is to build a complete, responsive VELUSH online store with a polished shopping experience inspired by the structure and merchandising patterns of established fashion e-commerce sites.
 
-- **Shopify:** The page uses Shopify storefront markup, theme assets, hosted media, and Shopify checkout routes.
-- **Theme assets:** The repository includes CSS and JavaScript files associated with the captured storefront theme.
-- **Checkout customization:** `app-form/runtime` contains browser-side checkout code that supports a Cash on Delivery default and provides UI/redirect handling for bKash and SSLCommerz payment choices.
-- **Shopify app assets:** The homepage references integrations/assets associated with eSolver COD Checkout, Judge.me, EComposer, EcomRise, Avada SEO, QuickLink, SEOWill, and Fontify.
+Planned storefront capabilities:
 
-The presence of a payment option or app script in this snapshot does **not** prove that a live payment gateway or order flow is fully configured. Merchant credentials, provider approval, Shopify app settings, and the live checkout environment must be verified separately.
+- Responsive homepage with campaign hero/banner
+- Main navigation and product categories
+- New arrivals, featured products, and collection sections
+- Product listing and product detail pages
+- Product images, descriptions, prices, available sizes, colours, and stock status
+- Shopping cart and checkout flow
+- Customer order and contact information collection
+- Bangladesh-focused delivery and payment options, subject to provider setup
+- Brand story, contact, FAQ, shipping, return, privacy, and terms pages
+- Search, filtering, and sorting where supported by the chosen platform
 
-## Repository structure
+Planned administration capabilities:
+
+- Secure product and collection management
+- Inventory and order management
+- Customer order review and status updates
+- Role-protected administrative access
+
+These are project goals, not a claim that every feature is already implemented.
+
+## Current repository status
+
+This repository currently contains an uploaded Shopify storefront snapshot supplied for use as a development reference. It is **not yet a complete, production-ready VELUSH store**.
+
+The existing homepage HTML and supporting assets still contain source-store branding, metadata, external asset references, product links, and Shopify-specific routes. They must be audited and adapted before public deployment.
+
+### Current top-level structure
 
 ```text
 .
@@ -41,52 +63,42 @@ The presence of a payment option or app script in this snapshot does **not** pro
     │       ├── asset/
     │       └── complied accet/
     └── wpm/
-        └── b1b817b58w23c01da5p32c70472mbc3c83ddm.js
 ```
 
-### Key files and folders
+### Important implementation notes
 
-| Path | Purpose |
-|---|---|
-| `index.html` | Captured storefront homepage. Its metadata identifies the site as Splayd. |
-| `cdn/shop/t 18/asset/` | Shopify theme stylesheets and JavaScript assets. |
-| `cdn/shop/t 18/complied accet/` | Compiled theme CSS files included in the upload. |
-| `cdn/wpm/` | Shopify web-pixel / storefront runtime asset. |
-| `app-form/runtime` | Checkout payment-choice UI and redirect integration code. |
-| `check out/preloads.js` | Checkout resource preload script. |
-| `exit-interstitial.js` | Shopify exit-interstitial navigation script. |
+- `index.html` is a captured storefront homepage, not a complete Shopify theme package.
+- The repository does not currently include the standard complete Shopify theme directories such as `layout/`, `templates/`, `sections/`, `snippets/`, `config/`, and `locales/`.
+- The existing HTML references remote assets and commerce routes. A local static preview does not provide a working product database, cart, customer account, checkout, or order-processing backend by itself.
+- The current repository does not contain the previously proposed Supabase schema, server functions, or a complete custom admin backend.
+- Checkout scripts and payment UI references are not proof that payment processing is configured or approved for VELUSH.
 
-## Preview and deployment limitations
+## Adaptation and development plan
 
-This repository is **not currently a self-contained online shop**.
+1. **Audit the source snapshot** — map the HTML, CSS, JavaScript, external dependencies, routes, forms, and checkout-related code.
+2. **Separate source-store dependencies** — identify source branding, product data, remote assets, tracking scripts, app integrations, and routes.
+3. **Apply VELUSH identity** — replace source-store identity with VELUSH brand copy, logo, metadata, colours, typography, and VELUSH-owned product imagery.
+4. **Refine the storefront** — optimize responsive layouts, navigation, product cards, collection presentation, accessibility, and performance.
+5. **Build the commerce foundation** — select and configure the actual commerce backend, product catalogue, inventory, cart, checkout, and order workflow.
+6. **Secure integrations** — keep private credentials server-side; configure payment and delivery providers only with valid VELUSH-owned accounts and credentials.
+7. **Test before launch** — verify mobile and desktop layouts, links, forms, cart, checkout, payment callbacks, order handling, SEO metadata, and security.
+8. **Deploy** — connect the approved VELUSH domain and production services after testing is complete.
 
-The captured page references assets hosted on the Splayd domain and Shopify/CDN services. Product, collection, account, cart, and checkout links also rely on Shopify routes and services. As a result:
+## Security and ownership
 
-- Opening `index.html` locally may show a partial preview, but some resources and interactions depend on the live external services.
-- Publishing this folder to GitHub Pages may serve the static HTML, but it will not provide a working Shopify store, product database, customer accounts, order processing, or payment processing by itself.
-- Deploying the current folder to another static host does not replace the Shopify backend or its app configuration.
+- Never commit passwords, private API keys, service-role keys, payment secrets, access tokens, or customer personal data.
+- Do not reuse the source store's customer data, merchant credentials, payment configuration, analytics identifiers, or private integrations.
+- Use only code covered by the permission granted to VELUSH and assets that VELUSH owns, has licensed, or is otherwise authorized to use. Permission to use code does not automatically grant rights to logos, product photography, copy, fonts, or other third-party assets.
+- Review every third-party script and dependency before retaining it.
+- Validate all customer input and perform privileged operations on a trusted server, not solely in browser JavaScript.
+- Use HTTPS and appropriate access controls for production services.
 
-For a production Shopify storefront, use the relevant Shopify store and its theme/app configuration. A complete Shopify theme source package is needed for normal theme development and installation; this snapshot does not include the standard full theme structure such as `layout/`, `templates/`, `sections/`, `snippets/`, `config/`, and `locales/`.
+## Development status
 
-## Not included in the current repository
+**Status: Adaptation in progress.**
 
-The current file tree does not contain the Supabase implementation described in the previous README. In particular, it does not currently include:
+The repository is currently a source storefront snapshot and reference. VELUSH branding, its own product catalogue, a production commerce backend, and end-to-end checkout must be completed and tested before the site is presented as a live online store.
 
-- A `supabase/` directory or SQL schema.
-- Supabase Edge Function source for order creation or payment initialization.
-- A custom Supabase-backed admin dashboard.
-- A standalone server-side product, inventory, or order API.
+---
 
-Do not assume these features are available until their source code and live configuration are added and tested.
-
-## Security and maintenance
-
-- Never commit private API keys, service-role keys, payment secrets, passwords, or access tokens.
-- Keep payment credentials in the appropriate trusted server-side or provider-managed configuration, not in public browser code.
-- Verify every payment method in the live Shopify checkout before accepting real orders.
-- Check external app subscriptions, permissions, and configuration in the Shopify admin.
-- Keep the repository's name, README, page metadata, logo, canonical URL, and actual storefront branding consistent.
-
-## Current status
-
-This repository documents the uploaded Shopify storefront snapshot as it exists now. It should be reviewed and its branding clarified before it is presented as the final VELUSH production website.
+Built for **VELUSH** — Premium Wear.
