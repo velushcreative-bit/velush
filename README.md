@@ -1,126 +1,104 @@
-# VELUSH — Premium Wear
+# VELUSH — Premium Clothing Store
 
-VELUSH is a clothing brand project focused on a calm, refined and easy-to-use online shopping experience. The visual direction is **luxury minimal**: black, white, soft neutrals and restrained silver details.
+> A luxury-minimal e-commerce storefront for VELUSH, a Bangladesh-based clothing brand.
 
-This repository is the starting point for the VELUSH website. It includes an original brand preview and keeps the Splayd code shared with the project owner in a separate reference folder.
+## Brand direction
 
-## What is here right now?
+VELUSH is focused on premium everyday clothing with a clean, refined presentation. The website's visual direction is:
 
-The homepage is an early **brand and storefront preview**, not a finished online shop.
+- **Style:** Luxury Minimal
+- **Primary palette:** White, black, and restrained metallic-silver accents
+- **Brand identity:** The VELUSH angular silver "V" emblem and spaced wordmark
+- **Photography:** Editorial fashion imagery, clean product photography, and full-width campaign banners
+- **Product focus:** T-shirts, polo shirts, shirts, sweatshirts, hoodies, and future clothing collections
+- **Market:** Bangladesh
+- **Currency:** BDT (৳)
 
-The current preview includes:
+## Project goals
 
-- A VELUSH wordmark treatment and responsive navigation.
-- An editorial-style homepage with a black, white and silver visual direction.
-- Early collection categories for T-shirts, polos and everyday layers.
-- A short explanation of the VELUSH design approach.
-- A mobile navigation menu and basic accessibility support.
-- No external JavaScript libraries or build tools.
+The goal is to build a complete, responsive VELUSH online store with a polished shopping experience inspired by the structure and merchandising patterns of established fashion e-commerce sites.
 
-The collection cards describe the planned direction only. They are not real product listings.
+Planned storefront capabilities:
 
-## What is not ready yet?
+- Responsive homepage with campaign hero/banner
+- Main navigation and product categories
+- New arrivals, featured products, and collection sections
+- Product listing and product detail pages
+- Product images, descriptions, prices, available sizes, colours, and stock status
+- Shopping cart and checkout flow
+- Customer order and contact information collection
+- Bangladesh-focused delivery and payment options, subject to provider setup
+- Brand story, contact, FAQ, shipping, return, privacy, and terms pages
+- Search, filtering, and sorting where supported by the chosen platform
 
-The current preview does **not** accept orders. These features still need to be designed, connected and tested:
+Planned administration capabilities:
 
-- Real product information, sizes, colours, prices and stock.
-- Product detail and collection pages.
-- A working shopping cart.
-- Customer accounts and order history.
-- Secure checkout and payment processing.
-- Order management and inventory tools.
-- Delivery, return, privacy and other store policies.
-- Customer support details and official social links.
+- Secure product and collection management
+- Inventory and order management
+- Customer order review and status updates
+- Role-protected administrative access
 
-Do not present this preview as a live store or collect customer payments through it.
+These are project goals, not a claim that every feature is already implemented.
 
-## Design direction
+## Current repository status
 
-| Area | VELUSH direction |
-|---|---|
-| Brand feel | Refined, simple and modern |
-| Colours | Black, white, warm neutrals and subtle silver |
-| Typography | Clear sans-serif text with editorial serif accents |
-| Product focus | T-shirts, polos, shirts and everyday layers |
-| Main market | Bangladesh |
-| Currency for the future store | BDT (৳), subject to final commerce setup |
-| Experience | Responsive, straightforward and accessible |
+This repository currently contains an uploaded Shopify storefront snapshot supplied for use as a development reference. It is **not yet a complete, production-ready VELUSH store**.
 
-The current wordmark is a temporary text treatment. Add the approved VELUSH logo and brand assets when they are ready.
+The existing homepage HTML and supporting assets still contain source-store branding, metadata, external asset references, product links, and Shopify-specific routes. They must be audited and adapted before public deployment.
 
-## Project structure
+### Current top-level structure
 
 ```text
 .
+├── README.md
 ├── index.html
-├── assets/
-│   ├── css/
-│   │   └── styles.css
-│   └── js/
-│       └── main.js
-├── docs/
-│   ├── LAUNCH-CHECKLIST.md
-│   └── ROADMAP.md
-├── reference/
-│   └── splayd-source/
-│       └── (source files shared for reference)
-├── THIRD-PARTY-NOTICES.md
-├── .editorconfig
-├── .gitignore
-└── .nojekyll
+├── exit-interstitial.js
+├── app-form/
+│   └── runtime
+├── check out/
+│   └── preloads.js
+└── cdn/
+    ├── shop/
+    │   └── t 18/
+    │       ├── asset/
+    │       └── complied accet/
+    └── wpm/
 ```
 
-## Run the preview on your computer
+### Important implementation notes
 
-You do not need Node.js, a package manager or a build step for the current preview.
+- `index.html` is a captured storefront homepage, not a complete Shopify theme package.
+- The repository does not currently include the standard complete Shopify theme directories such as `layout/`, `templates/`, `sections/`, `snippets/`, `config/`, and `locales/`.
+- The existing HTML references remote assets and commerce routes. A local static preview does not provide a working product database, cart, customer account, checkout, or order-processing backend by itself.
+- The current repository does not contain the previously proposed Supabase schema, server functions, or a complete custom admin backend.
+- Checkout scripts and payment UI references are not proof that payment processing is configured or approved for VELUSH.
 
-1. Download or clone this repository.
-2. Open the project folder in VS Code.
-3. Open a terminal in the project folder.
-4. Run:
+## Adaptation and development plan
 
-```bash
-python -m http.server 8000
-```
+1. **Audit the source snapshot** — map the HTML, CSS, JavaScript, external dependencies, routes, forms, and checkout-related code.
+2. **Separate source-store dependencies** — identify source branding, product data, remote assets, tracking scripts, app integrations, and routes.
+3. **Apply VELUSH identity** — replace source-store identity with VELUSH brand copy, logo, metadata, colours, typography, and VELUSH-owned product imagery.
+4. **Refine the storefront** — optimize responsive layouts, navigation, product cards, collection presentation, accessibility, and performance.
+5. **Build the commerce foundation** — select and configure the actual commerce backend, product catalogue, inventory, cart, checkout, and order workflow.
+6. **Secure integrations** — keep private credentials server-side; configure payment and delivery providers only with valid VELUSH-owned accounts and credentials.
+7. **Test before launch** — verify mobile and desktop layouts, links, forms, cart, checkout, payment callbacks, order handling, SEO metadata, and security.
+8. **Deploy** — connect the approved VELUSH domain and production services after testing is complete.
 
-5. Visit [http://localhost:8000](http://localhost:8000).
+## Security and ownership
 
-You can also open index.html directly in a browser, but a local server is better for testing.
+- Never commit passwords, private API keys, service-role keys, payment secrets, access tokens, or customer personal data.
+- Do not reuse the source store's customer data, merchant credentials, payment configuration, analytics identifiers, or private integrations.
+- Use only code covered by the permission granted to VELUSH and assets that VELUSH owns, has licensed, or is otherwise authorized to use. Permission to use code does not automatically grant rights to logos, product photography, copy, fonts, or other third-party assets.
+- Review every third-party script and dependency before retaining it.
+- Validate all customer input and perform privileged operations on a trusted server, not solely in browser JavaScript.
+- Use HTTPS and appropriate access controls for production services.
 
-## Publishing the preview
+## Development status
 
-The current homepage is a static website and can be published with GitHub Pages or another static host. GitHub Pages will only publish the preview; it does not provide product management, a database, customer accounts, orders or payment processing.
+**Status: Adaptation in progress.**
 
-For a real Shopify store, the project needs a complete Shopify theme source (Liquid layouts, templates, sections, snippets, settings and locale files) and the store's own Shopify configuration. A captured homepage is not a replacement for that theme.
-
-## How the Splayd reference code is handled
-
-The project owner has stated that Splayd's IT department gave permission to use some of its website code and shared files for this project. Those original files have been moved under:
-
-`reference/splayd-source/`
-
-They are kept separate from the VELUSH homepage and are not loaded by the new preview.
-
-Use the reference code only within the permission actually granted. Permission to reuse code does not automatically mean that Splayd's logo, product photos, product descriptions, social accounts, customer information, analytics identifiers, merchant settings or payment credentials may be reused. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
-
-Keep a copy of the written permission and confirm its scope before publishing adapted source code. Do not commit private correspondence, passwords or credentials.
-
-## Development roadmap
-
-1. **Confirm the brand** — finalize the VELUSH logo, colours, fonts, product photography and brand writing.
-2. **Prepare the catalogue** — add verified products, product images, sizes, colour options, descriptions and prices.
-3. **Choose the store platform** — decide whether the production store will use Shopify or a custom backend.
-4. **Build the store pages** — create collection pages, product pages, search, cart, policies and customer support pages.
-5. **Connect commerce safely** — configure inventory, orders, delivery and approved payment providers using VELUSH-owned accounts.
-6. **Test before launch** — check mobile and desktop, accessibility, speed, SEO, checkout, payment results, order notifications and privacy.
-7. **Launch** — connect the approved VELUSH domain only after the full purchase journey has passed testing.
-
-See [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/LAUNCH-CHECKLIST.md](docs/LAUNCH-CHECKLIST.md) for the next steps.
-
-## Important
-
-This is an active development project. The current GitHub Pages-compatible preview is not a complete e-commerce platform. Never add payment secrets, private API keys, service-role keys, passwords or customer data to this public repository.
+The repository is currently a source storefront snapshot and reference. VELUSH branding, its own product catalogue, a production commerce backend, and end-to-end checkout must be completed and tested before the site is presented as a live online store.
 
 ---
 
-**VELUSH — Premium Wear**
+Built for **VELUSH** — Premium Wear.
