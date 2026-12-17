@@ -302,3 +302,41 @@ img, svg { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* VELUSH campaign banner — uses the supplied wide artwork without cropping it. */
+.hero {
+  display: block;
+  grid-template-columns: none;
+  gap: 0;
+  align-items: initial;
+  min-height: 0;
+  padding: 0;
+  color: inherit;
+  background: #111;
+  overflow: hidden;
+}
+.hero-banner-link {
+  display: block;
+  width: 100%;
+  line-height: 0;
+  cursor: pointer;
+}
+.hero-banner-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1448 / 823;
+  object-fit: contain;
+  object-position: center;
+}
+.hero-banner-link:focus-visible {
+  outline: 3px solid #aaa9a4;
+  outline-offset: -5px;
+}
+@media (max-width: 700px) {
+  .hero-banner-image {
+    width: 100%;
+    height: auto;
+  }
+}

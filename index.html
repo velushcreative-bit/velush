@@ -9,6 +9,7 @@
   <meta property="og:title" content="VELUSH — Premium Wear">
   <meta property="og:description" content="Everyday wear, considered. A new point of view on the everyday wardrobe.">
   <title>VELUSH — Premium Wear</title>
+  <link rel="preload" as="image" href="assets/images/velush-home-banner.webp" type="image/webp">
   <link rel="stylesheet" href="assets/css/styles.css">
   <script src="assets/js/main.js" defer></script>
 </head>
@@ -47,55 +48,17 @@
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> VELUSH / A NEW CHAPTER</p>
-        <h1 id="hero-title">Everyday wear,<br><em>considered.</em></h1>
-        <p class="hero-description">
-          A clearer point of view on the pieces we live in.
-          VELUSH is building a thoughtful wardrobe of everyday essentials.
-        </p>
-        <div class="hero-actions">
-          <a class="button button-light" href="#collections">Explore the direction <span aria-hidden="true">↘</span></a>
-          <a class="text-link text-link-light" href="#about">The VELUSH approach</a>
-        </div>
-        <p class="hero-footnote">DESIGNED WITH INTENTION. MADE FOR EVERY DAY.</p>
-      </div>
-
-      <div class="hero-art" aria-hidden="true">
-        <div class="art-frame">
-          <div class="art-topline"><span>FORM STUDY</span><span>NO. 001</span></div>
-          <svg class="garment-art" viewBox="0 0 560 650" role="presentation" focusable="false">
-            <defs>
-              <linearGradient id="fabric" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#f8f7f3"/>
-                <stop offset="0.52" stop-color="#dedbd3"/>
-                <stop offset="1" stop-color="#aaa69e"/>
-              </linearGradient>
-              <linearGradient id="shadow" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#000" stop-opacity=".19"/>
-                <stop offset="1" stop-color="#000" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-            <ellipse cx="286" cy="548" rx="155" ry="25" fill="#55514b" opacity=".22"/>
-            <path d="M190 135 L245 102 Q280 144 315 102 L370 135 L463 202 L413 299 L369 276 L369 520 L191 520 L191 276 L147 299 L97 202 Z"
-              fill="url(#fabric)" stroke="#fdfcf8" stroke-opacity=".82" stroke-width="3"/>
-            <path d="M245 102 Q280 165 315 102" fill="none" stroke="#99958d" stroke-width="5"/>
-            <path d="M191 276 L147 299 L97 202 L190 135" fill="url(#shadow)" opacity=".36"/>
-            <path d="M369 276 L413 299 L463 202 L370 135" fill="#8e8a82" opacity=".23"/>
-            <path d="M191 276 L191 520 M369 276 L369 520" stroke="#aaa69d" stroke-width="2" opacity=".65"/>
-            <path d="M280 171 L280 477" stroke="#aaa69d" stroke-width="1.5" opacity=".36"/>
-            <path d="M215 493 Q280 505 345 493" fill="none" stroke="#aaa69d" stroke-width="2" opacity=".48"/>
-            <path d="M153 314 L181 306 M407 306 L435 314" stroke="#f8f7f3" stroke-width="2" opacity=".7"/>
-            <circle cx="280" cy="225" r="3" fill="#8b8881"/>
-            <circle cx="280" cy="248" r="3" fill="#8b8881"/>
-            <circle cx="280" cy="271" r="3" fill="#8b8881"/>
-          </svg>
-          <div class="art-bottomline"><span>QUIET FORM</span><span>EST. IN PROGRESS</span></div>
-        </div>
-        <span class="art-side-note">THE EVERYDAY EDIT — VELUSH</span>
-        <span class="art-index">V / 01</span>
-      </div>
+    <section class="hero" aria-label="VELUSH campaign banner">
+      <a class="hero-banner-link" href="#collections" aria-label="Explore the VELUSH collection direction">
+        <img
+          class="hero-banner-image"
+          src="assets/images/velush-home-banner.webp"
+          alt="VELUSH fashion campaign: Style beyond limits. Beyond ordinary. Discover premium fashion designed for a bolder, better you. The banner shows white, black and neutral VELUSH T-shirts hanging on a clothing rack."
+          width="1448"
+          height="823"
+          fetchpriority="high"
+          decoding="async">
+      </a>
     </section>
 
     <div class="ticker" aria-label="VELUSH design principles">
