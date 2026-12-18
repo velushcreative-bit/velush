@@ -340,3 +340,39 @@ img, svg { max-width: 100%; }
     height: auto;
   }
 }
+
+
+/* Additional VELUSH collection silhouettes */
+.collection-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.collection-card-cubon .collection-art { background: #c9c6be; }
+.collection-card-punjabi .collection-art { background: #d8d5cd; }
+.collection-card-shirt .collection-art { background: #c3c1ba; }
+.shape-cubon, .shape-shirt {
+  width: 52%; height: 61%;
+  background: linear-gradient(135deg, #efeee9, #aaa79f);
+  clip-path: polygon(24% 0, 43% 0, 50% 10%, 57% 0, 76% 0, 100% 18%, 87% 42%, 76% 36%, 76% 100%, 24% 100%, 24% 36%, 13% 42%, 0 18%);
+  filter: drop-shadow(10px 18px 12px rgba(0,0,0,.16));
+}
+.shape-cubon {
+  background: linear-gradient(135deg, #e6e3dc, #77756e);
+}
+.shape-cubon::before, .shape-shirt::before {
+  position: absolute; top: 7%; left: 43%; width: 14%; height: 25%;
+  border-left: 1px solid rgba(45,45,42,.5); border-right: 1px solid rgba(45,45,42,.5);
+  content: "";
+}
+.shape-punjabi {
+  width: 48%; height: 68%;
+  background: linear-gradient(135deg, #e9e7e0, #a5a198);
+  clip-path: polygon(25% 0, 43% 0, 50% 7%, 57% 0, 75% 0, 96% 16%, 84% 34%, 75% 30%, 75% 100%, 25% 100%, 25% 30%, 16% 34%, 4% 16%);
+  filter: drop-shadow(10px 18px 12px rgba(0,0,0,.16));
+}
+.shape-punjabi::before {
+  position: absolute; top: 8%; left: 48%; width: 4%; height: 42%;
+  border-left: 1px solid rgba(45,45,42,.45); content: "";
+}
+@media (max-width: 700px) {
+  .collection-grid { grid-template-columns: 1fr; }
+}
