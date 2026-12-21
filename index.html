@@ -14,10 +14,15 @@
       }
       const prefersDark = window.matchMedia &&
         window.matchMedia("(prefers-color-scheme: dark)").matches;
-      document.documentElement.dataset.theme =
+      const activeTheme =
         savedTheme === "dark" || savedTheme === "light"
           ? savedTheme
           : (prefersDark ? "dark" : "light");
+      document.documentElement.dataset.theme = activeTheme;
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) {
+        themeMeta.setAttribute("content", activeTheme === "dark" ? "#101411" : "#f8f7f3");
+      }
     })();
   </script>
   <meta name="description" content="VELUSH is shaping a considered wardrobe of everyday essentials. Discover the brand direction and upcoming collections.">

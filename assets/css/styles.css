@@ -582,6 +582,7 @@ img, svg { max-width: 100%; }
   --launch-mark: rgba(17,17,17,.045);
   --about-bg: #171716;
   --about-text: #f2f1ed;
+  --dark-line: rgba(255,255,255,.2);
   --feature-bg: #171716;
   --feature-hover-bg: #292925;
   --footer-bg: #111;
@@ -613,6 +614,7 @@ img, svg { max-width: 100%; }
   --launch-mark: rgba(236,242,233,.055);
   --about-bg: #0c100e;
   --about-text: #edf0e9;
+  --dark-line: rgba(238,242,234,.15);
   --feature-bg: #0d110f;
   --feature-hover-bg: #171e19;
   --footer-bg: #080b09;
@@ -641,13 +643,17 @@ body { color: var(--ink); }
 .collection-meta, .collection-card p, .preview-note { color: var(--theme-soft-text); }
 
 .about-section { color: var(--about-text); background: var(--about-bg); }
-.about-topline { border-color: var(--line); }
-.values-grid { border-color: var(--line); }
+.about-topline { border-color: var(--dark-line); }
+.values-grid { border-color: var(--dark-line); }
 
 .new-arrivals-feature { color: #f5f4ef; background: var(--feature-bg); }
 .new-arrivals-feature:hover { background: var(--feature-hover-bg); }
 
 .launch-section { color: var(--ink); background: var(--launch-bg); }
+.launch-section .eyebrow { color: var(--launch-muted); }
+.launch-section .eyebrow-line { background: var(--silver); }
+.collections-section .eyebrow-dark { color: var(--theme-muted-text); }
+.collections-section .eyebrow-line { background: var(--silver); }
 .launch-mark { color: var(--launch-mark); }
 .launch-section h2 em, .launch-caption { color: var(--launch-em); }
 .launch-copy { color: var(--launch-muted); }
@@ -655,7 +661,7 @@ body { color: var(--ink); }
 .button-dark:hover { background: var(--silver); }
 
 .site-footer { color: #efeee9; background: var(--footer-bg); }
-.site-footer .footer-bottom { border-color: var(--line); }
+.site-footer .footer-bottom { border-color: var(--dark-line); }
 
 
 /* A compact, tactile rocker inspired by the HorizonX day/night switch. */
@@ -783,4 +789,11 @@ body { color: var(--ink); }
   .theme-toggle, .theme-glyph, .theme-rocker-plate, .theme-rocker-plate::after {
     transition: none !important;
   }
+}
+
+
+/* Smoothly crossfade the large page surfaces when the theme changes. */
+body, .site-header, .ticker, .collections-section, .collection-art,
+.about-section, .new-arrivals-feature, .launch-section, .site-footer {
+  transition: background-color .38s ease, color .38s ease, border-color .38s ease;
 }
