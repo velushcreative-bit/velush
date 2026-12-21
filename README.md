@@ -14,7 +14,7 @@ The current preview includes:
 - An editorial-style homepage with a black, white and silver visual direction.
 - Early collection categories for T-shirts, polos and everyday layers.
 - A short explanation of the VELUSH design approach.
-- A mobile navigation menu and basic accessibility support.
+- A mobile navigation menu, basic accessibility support and a persistent light/dark theme switch.
 - Lightweight 3D-inspired scroll reveals, subtle banner parallax and pointer-based collection-card tilt.
 - No external JavaScript libraries or build tools.
 
@@ -105,6 +105,10 @@ They are kept separate from the VELUSH homepage and are not loaded by the new pr
 Use the reference code only within the permission actually granted. Permission to reuse code does not automatically mean that Splayd's logo, product photos, product descriptions, social accounts, customer information, analytics identifiers, merchant settings or payment credentials may be reused. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 Keep a copy of the written permission and confirm its scope before publishing adapted source code. Do not commit private correspondence, passwords or credentials.
+
+## Appearance and theme preferences
+
+The header includes an accessible day/night rocker switch. It starts with the visitor's saved theme, or follows the device colour preference on a first visit. A visitor's selection is stored locally in the browser and does not require an account or external service. The switch supports keyboard activation and keeps the layout usable on mobile.
 
 ## Motion and performance
 

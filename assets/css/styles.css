@@ -560,3 +560,240 @@ img, svg { max-width: 100%; }
     will-change: auto !important;
   }
 }
+
+
+
+/* VELUSH day/night theme system.
+   Light mode preserves the original brand palette. Dark mode remaps the
+   page surfaces and supporting text while keeping garment artwork intact. */
+:root {
+  --ticker-bg: #e6e4de;
+  --ticker-text: #65645f;
+  --art-bg: #d9d6cf;
+  --art-bg-alt: #c7c5bf;
+  --art-bg-cubon: #c9c6be;
+  --art-bg-punjabi: #d8d5cd;
+  --art-bg-shirt: #c3c1ba;
+  --theme-muted-text: #6e6d67;
+  --theme-soft-text: #77766f;
+  --launch-bg: #e9e7e1;
+  --launch-em: #85847e;
+  --launch-muted: #6f6e68;
+  --launch-mark: rgba(17,17,17,.045);
+  --about-bg: #171716;
+  --about-text: #f2f1ed;
+  --dark-line: rgba(255,255,255,.2);
+  --feature-bg: #171716;
+  --feature-hover-bg: #292925;
+  --footer-bg: #111;
+  --button-dark-bg: #111;
+  --button-dark-text: #fff;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #f0f1ec;
+  --ink-soft: #d9dcd5;
+  --paper: #1b201d;
+  --paper-light: #101411;
+  --silver: #929990;
+  --muted: #a7ada5;
+  --line: rgba(238,242,234,.16);
+  --ticker-bg: #202622;
+  --ticker-text: #c0c7be;
+  --art-bg: #29312c;
+  --art-bg-alt: #333b35;
+  --art-bg-cubon: #303832;
+  --art-bg-punjabi: #353d37;
+  --art-bg-shirt: #2a332d;
+  --theme-muted-text: #b0b8af;
+  --theme-soft-text: #a4ada3;
+  --launch-bg: #202722;
+  --launch-em: #b7c0b5;
+  --launch-muted: #c0c8bf;
+  --launch-mark: rgba(236,242,233,.055);
+  --about-bg: #0c100e;
+  --about-text: #edf0e9;
+  --dark-line: rgba(238,242,234,.15);
+  --feature-bg: #0d110f;
+  --feature-hover-bg: #171e19;
+  --footer-bg: #080b09;
+  --button-dark-bg: #edf0e9;
+  --button-dark-text: #111510;
+}
+
+html, body { background-color: var(--paper-light); }
+body { color: var(--ink); }
+.site-header { background: var(--paper-light); border-color: var(--line); }
+.wordmark-caption { color: var(--muted); }
+.desktop-nav a:hover, .header-link:hover { color: var(--muted); }
+.ticker { background: var(--ticker-bg); border-color: var(--line); }
+.ticker-track { color: var(--ticker-text); }
+.ticker-track i { color: var(--silver); }
+
+.collections-section { background: var(--paper); }
+.section-heading h2 em { color: var(--silver); }
+.section-intro { color: var(--theme-muted-text); }
+.collection-art { background: var(--art-bg); }
+.collection-card-polo .collection-art { background: var(--art-bg-alt); }
+.collection-card-cubon .collection-art { background: var(--art-bg-cubon); }
+.collection-card-punjabi .collection-art { background: var(--art-bg-punjabi); }
+.collection-card-shirt .collection-art { background: var(--art-bg-shirt); }
+.art-number { color: var(--theme-muted-text); }
+.collection-meta, .collection-card p, .preview-note { color: var(--theme-soft-text); }
+
+.about-section { color: var(--about-text); background: var(--about-bg); }
+.about-topline { border-color: var(--dark-line); }
+.values-grid { border-color: var(--dark-line); }
+
+.new-arrivals-feature { color: #f5f4ef; background: var(--feature-bg); }
+.new-arrivals-feature:hover { background: var(--feature-hover-bg); }
+
+.launch-section { color: var(--ink); background: var(--launch-bg); }
+.launch-section .eyebrow { color: var(--launch-muted); }
+.launch-section .eyebrow-line { background: var(--silver); }
+.collections-section .eyebrow-dark { color: var(--theme-muted-text); }
+.collections-section .eyebrow-line { background: var(--silver); }
+.launch-mark { color: var(--launch-mark); }
+.launch-section h2 em, .launch-caption { color: var(--launch-em); }
+.launch-copy { color: var(--launch-muted); }
+.button-dark { color: var(--button-dark-text); background: var(--button-dark-bg); }
+.button-dark:hover { background: var(--silver); }
+
+.site-footer { color: #efeee9; background: var(--footer-bg); }
+.site-footer .footer-bottom { border-color: var(--dark-line); }
+
+
+/* A compact, tactile rocker inspired by the HorizonX day/night switch. */
+.theme-toggle {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  margin-left: 8px;
+  padding: 5px 9px 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+  transition: border-color .25s ease, background-color .25s ease, color .25s ease;
+}
+.theme-toggle:hover { background: rgba(128,128,128,.08); }
+.theme-toggle:focus-visible { outline: 2px solid var(--silver); outline-offset: 4px; }
+.theme-toggle-caption {
+  min-width: 34px;
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 750;
+  letter-spacing: .15em;
+}
+.theme-rocker {
+  position: relative;
+  display: block;
+  width: 58px;
+  height: 32px;
+  perspective: 180px;
+}
+.theme-rocker::before {
+  position: absolute;
+  inset: 3px 0 4px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 999px;
+  background: linear-gradient(145deg, #343a35, #111512);
+  box-shadow: inset 0 2px 5px rgba(0,0,0,.4), 0 2px 5px rgba(0,0,0,.12);
+  content: "";
+}
+.theme-rocker::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 50%;
+  background: #8d958b;
+  box-shadow: 0 0 7px rgba(196,220,186,.28);
+  content: "";
+  transform: translate(-50%,-50%);
+}
+.theme-glyph {
+  position: absolute;
+  z-index: 1;
+  top: 5px;
+  color: #d6d8c9;
+  font-size: 15px;
+  line-height: 1;
+  opacity: .82;
+  transition: opacity .25s ease, transform .35s cubic-bezier(.2,.7,.2,1);
+}
+.theme-glyph-day { left: 8px; color: #f5d58b; }
+.theme-glyph-night { right: 8px; color: #d9e5e3; opacity: .5; }
+.theme-rocker-plate {
+  position: absolute;
+  z-index: 2;
+  top: 3px;
+  left: 3px;
+  display: grid;
+  width: 25px;
+  height: 22px;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.75);
+  border-radius: 5px;
+  background: linear-gradient(145deg, #fff8df, #d8c18a);
+  box-shadow: 0 3px 7px rgba(0,0,0,.35), 0 0 12px rgba(244,206,122,.3);
+  transform: rotateY(12deg) rotateZ(-5deg);
+  transform-origin: 50% 100%;
+  transition: transform .42s cubic-bezier(.2,.8,.2,1), background .3s ease, box-shadow .3s ease;
+}
+.theme-rocker-plate::after {
+  position: absolute;
+  right: 4px;
+  bottom: -6px;
+  left: 4px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(239,191,94,.72);
+  filter: blur(5px);
+  content: "";
+  opacity: .9;
+  transition: background .3s ease, opacity .3s ease;
+}
+.theme-rocker-symbol {
+  color: #7b5b24;
+  font-size: 13px;
+  line-height: 1;
+}
+.theme-toggle[aria-checked="true"] .theme-rocker-plate {
+  background: linear-gradient(145deg, #eef2f1, #aabbb8);
+  box-shadow: 0 3px 7px rgba(0,0,0,.4), 0 0 12px rgba(177,220,216,.32);
+  transform: translateX(25px) rotateY(-12deg) rotateZ(5deg);
+}
+.theme-toggle[aria-checked="true"] .theme-rocker-plate::after {
+  background: rgba(164,218,211,.8);
+}
+.theme-toggle[aria-checked="true"] .theme-rocker-symbol { color: #425d59; }
+.theme-toggle[aria-checked="true"] .theme-glyph-day { opacity: .42; transform: translateY(2px) scale(.85); }
+.theme-toggle[aria-checked="true"] .theme-glyph-night { opacity: 1; transform: translateY(-1px) scale(1.08); }
+
+@media (max-width: 700px) {
+  .theme-toggle { min-height: 40px; margin: 0 8px 0 auto; padding: 4px 6px; }
+  .theme-toggle-caption { display: none; }
+}
+@media (max-width: 360px) {
+  .theme-rocker { width: 52px; }
+  .theme-toggle[aria-checked="true"] .theme-rocker-plate { transform: translateX(21px) rotateY(-12deg) rotateZ(5deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle, .theme-glyph, .theme-rocker-plate, .theme-rocker-plate::after {
+    transition: none !important;
+  }
+}
+
+
+/* Smoothly crossfade the large page surfaces when the theme changes. */
+body, .site-header, .ticker, .collections-section, .collection-art,
+.about-section, .new-arrivals-feature, .launch-section, .site-footer {
+  transition: background-color .38s ease, color .38s ease, border-color .38s ease;
+}

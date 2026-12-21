@@ -3,7 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111111">
+  <meta name="theme-color" content="#f8f7f3">
+  <script>
+    (() => {
+      let savedTheme = null;
+      try {
+        savedTheme = localStorage.getItem("velush-theme");
+      } catch (error) {
+        // Storage can be unavailable in private or restricted browsing modes.
+      }
+      const prefersDark = window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const activeTheme =
+        savedTheme === "dark" || savedTheme === "light"
+          ? savedTheme
+          : (prefersDark ? "dark" : "light");
+      document.documentElement.dataset.theme = activeTheme;
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) {
+        themeMeta.setAttribute("content", activeTheme === "dark" ? "#101411" : "#f8f7f3");
+      }
+    })();
+  </script>
   <meta name="description" content="VELUSH is shaping a considered wardrobe of everyday essentials. Discover the brand direction and upcoming collections.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="VELUSH — Premium Wear">
@@ -35,6 +56,16 @@
     </nav>
 
     <a class="header-link" href="#launch">Discover VELUSH <span aria-hidden="true">↗</span></a>
+
+    <button class="theme-toggle" type="button" role="switch" aria-checked="false"
+      aria-label="Switch to dark mode" data-theme-toggle>
+      <span class="theme-toggle-caption" data-theme-label>DAY</span>
+      <span class="theme-rocker" aria-hidden="true">
+        <span class="theme-glyph theme-glyph-day">☼</span>
+        <span class="theme-glyph theme-glyph-night">✦</span>
+        <span class="theme-rocker-plate"><span class="theme-rocker-symbol">☼</span></span>
+      </span>
+    </button>
 
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation">
       <span></span><span></span>
