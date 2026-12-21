@@ -459,3 +459,104 @@ img, svg { max-width: 100%; }
   .new-arrivals-title { font-size: clamp(38px, 11vw, 54px); }
   .new-arrivals-cta { justify-self: start; margin-top: 8px; }
 }
+
+
+/* VELUSH depth and motion system */
+:root {
+  --motion-ease: cubic-bezier(.2,.7,.2,1);
+  --motion-duration: 850ms;
+}
+
+/* Scroll reveal starts only after JavaScript has initialized successfully. */
+.motion-ready .section-heading,
+.motion-ready .new-arrivals-feature,
+.motion-ready .collection-card,
+.motion-ready .about-content,
+.motion-ready .value-item,
+.motion-ready .launch-section {
+  opacity: 0;
+  transform: perspective(1100px) translate3d(0, 34px, 0) rotateX(7deg);
+  transform-origin: 50% 85%;
+  transition:
+    opacity var(--motion-duration) var(--motion-ease),
+    transform var(--motion-duration) var(--motion-ease);
+  will-change: opacity, transform;
+}
+.motion-ready .is-in-view {
+  opacity: 1;
+  transform: perspective(1100px) translate3d(0, 0, 0) rotateX(0);
+}
+.motion-ready .collection-card:nth-child(2) { transition-delay: 90ms; }
+.motion-ready .collection-card:nth-child(3) { transition-delay: 160ms; }
+.motion-ready .collection-card:nth-child(4) { transition-delay: 90ms; }
+.motion-ready .collection-card:nth-child(5) { transition-delay: 160ms; }
+.motion-ready .value-item:nth-child(2) { transition-delay: 100ms; }
+.motion-ready .value-item:nth-child(3) { transition-delay: 200ms; }
+
+/* The banner gets a restrained depth shift while the page scrolls. */
+.hero-banner-link { perspective: 1200px; overflow: hidden; }
+.hero-banner-image {
+  transform: translate3d(0, var(--velush-parallax, 0px), 0) scale(1.025);
+  transform-origin: center;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+/* Collection artwork sits on a separate visual plane. */
+.collection-card {
+  transform-style: preserve-3d;
+  perspective: 1100px;
+  transition: transform 180ms ease-out;
+}
+.collection-art {
+  transform: translateZ(0);
+  transform-style: preserve-3d;
+  transition: box-shadow 250ms ease, filter 250ms ease;
+}
+.collection-card .shape {
+  transform: translateZ(26px);
+  transition: transform 350ms var(--motion-ease);
+}
+.collection-card:hover .shape {
+  transform: translateZ(42px) rotateY(-3deg);
+}
+.collection-card:hover .collection-art {
+  box-shadow: 0 24px 48px rgba(20, 19, 16, .12);
+}
+
+/* Keep the feature panel tactile without making it distracting. */
+.new-arrivals-feature {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+.new-arrivals-title,
+.new-arrivals-kicker,
+.new-arrivals-copy,
+.new-arrivals-cta {
+  transform: translateZ(12px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .collection-card[data-tilt],
+  .new-arrivals-feature[data-tilt] {
+    will-change: transform;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-ready .section-heading,
+  .motion-ready .new-arrivals-feature,
+  .motion-ready .collection-card,
+  .motion-ready .about-content,
+  .motion-ready .value-item,
+  .motion-ready .launch-section,
+  .hero-banner-image,
+  .collection-card,
+  .collection-card .shape {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+    will-change: auto !important;
+  }
+}

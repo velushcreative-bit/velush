@@ -42,4 +42,82 @@
 
   const year = document.querySelector("[data-year]");
   if (year) year.textContent = String(new Date().getFullYear());
+
+
+  // Progressive scroll reveals and restrained 3D interactions.
+  // Content remains visible if IntersectionObserver is unavailable.
+  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const revealTargets = document.querySelectorAll(
+    ".section-heading, .new-arrivals-feature, .collection-card, .about-content, .value-item, .launch-section"
+  );
+
+  if (!motionQuery.matches && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("motion-ready");
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in-view");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.14,
+      rootMargin: "0px 0px -45px 0px"
+    });
+
+    revealTargets.forEach((element) => revealObserver.observe(element));
+  }
+
+  // Mouse tilt is enabled only for precise pointer devices. Touch users
+  // get the same content without pointer-dependent movement.
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  if (!motionQuery.matches && finePointer.matches) {
+    const tiltTargets = document.querySelectorAll(".collection-card, .new-arrivals-feature");
+
+    tiltTargets.forEach((element) => {
+      element.dataset.tilt = "true";
+
+      element.addEventListener("pointermove", (event) => {
+        const bounds = element.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width;
+        const y = (event.clientY - bounds.top) / bounds.height;
+        const rotateY = (x - 0.5) * 5;
+        const rotateX = (0.5 - y) * 4;
+
+        element.style.transform =
+          "perspective(1100px) rotateX(" + rotateX.toFixed(2) +
+          "deg) rotateY(" + rotateY.toFixed(2) + "deg)";
+      });
+
+      element.addEventListener("pointerleave", () => {
+        element.style.transform = "";
+      });
+    });
+  }
+
+  // Small banner parallax, throttled to one update per animation frame.
+  const banner = document.querySelector(".hero-banner-image");
+  if (banner && !motionQuery.matches) {
+    let framePending = false;
+
+    const updateBannerDepth = () => {
+      if (framePending) return;
+      framePending = true;
+
+      window.requestAnimationFrame(() => {
+        const rect = banner.getBoundingClientRect();
+        const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+        const progress = (viewportHeight - rect.top) / (viewportHeight + rect.height);
+        const shift = (progress - 0.5) * 18;
+        banner.style.setProperty("--velush-parallax", shift.toFixed(1) + "px");
+        framePending = false;
+      });
+    };
+
+    window.addEventListener("scroll", updateBannerDepth, { passive: true });
+    window.addEventListener("resize", updateBannerDepth, { passive: true });
+    updateBannerDepth();
+  }
+
 })();
