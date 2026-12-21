@@ -44,6 +44,46 @@
   if (year) year.textContent = String(new Date().getFullYear());
 
 
+  // Accessible day/night theme switch with a persistent local preference.
+  const themeToggle = document.querySelector("[data-theme-toggle]");
+  const themeLabel = document.querySelector("[data-theme-label]");
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+
+  const applyTheme = (theme, persist) => {
+    const isDark = theme === "dark";
+    document.documentElement.dataset.theme = isDark ? "dark" : "light";
+
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-checked", String(isDark));
+      themeToggle.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light mode" : "Switch to dark mode"
+      );
+    }
+
+    if (themeLabel) themeLabel.textContent = isDark ? "NIGHT" : "DAY";
+    if (themeColor) themeColor.setAttribute("content", isDark ? "#101411" : "#f8f7f3");
+
+    if (persist) {
+      try {
+        localStorage.setItem("velush-theme", isDark ? "dark" : "light");
+      } catch (error) {
+        // The theme still works for this visit when storage is unavailable.
+      }
+    }
+  };
+
+  const initialTheme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+  applyTheme(initialTheme, false);
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      applyTheme(nextTheme, true);
+    });
+  }
+
+
   // Progressive scroll reveals and restrained 3D interactions.
   // Content remains visible if IntersectionObserver is unavailable.
   const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
