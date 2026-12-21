@@ -15,6 +15,7 @@ The current preview includes:
 - Early collection categories for T-shirts, polos and everyday layers.
 - A short explanation of the VELUSH design approach.
 - A mobile navigation menu and basic accessibility support.
+- Lightweight 3D-inspired scroll reveals, subtle banner parallax and pointer-based collection-card tilt.
 - No external JavaScript libraries or build tools.
 
 The collection cards describe the planned direction only. They are not real product listings.
@@ -104,6 +105,10 @@ They are kept separate from the VELUSH homepage and are not loaded by the new pr
 Use the reference code only within the permission actually granted. Permission to reuse code does not automatically mean that Splayd's logo, product photos, product descriptions, social accounts, customer information, analytics identifiers, merchant settings or payment credentials may be reused. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 Keep a copy of the written permission and confirm its scope before publishing adapted source code. Do not commit private correspondence, passwords or credentials.
+
+## Motion and performance
+
+The homepage uses CSS perspective transforms and small native JavaScript interactions rather than a heavy WebGL scene. Scroll reveals use IntersectionObserver, the banner parallax is throttled with requestAnimationFrame, and pointer tilt is enabled only for mouse-like devices. Reduced-motion preferences disable the effects. If the site grows into interactive 3D product configurators, evaluate a dedicated WebGL library separately and only after product assets are available.
 
 ## Development roadmap
 
