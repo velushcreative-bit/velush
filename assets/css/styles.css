@@ -1114,3 +1114,70 @@ body, .site-header, .ticker, .collections-section, .collection-art,
   .arrival-visual-index, .arrival-visual-label { font-size: 5px; }
   .footer-main { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
 }
+
+
+/* Footer contact details and direct contact actions */
+.footer-contact-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+  color: #f5f4ef;
+}
+.footer-contact-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 50%;
+  color: #d2d0c8;
+  font-size: 15px;
+}
+.footer-contact-link small,
+.footer-contact-link strong {
+  display: block;
+}
+.footer-contact-link small {
+  margin-bottom: 2px;
+  color: #96958f;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+.footer-contact-link strong {
+  color: #f5f4ef;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+.footer-whatsapp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+  padding: 9px 12px 9px 0;
+  color: #e9e8e2;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .13em;
+  transition: color .2s ease, gap .2s ease;
+}
+.footer-whatsapp-link:hover { color: #fff; gap: 14px; }
+.footer-whatsapp-link .footer-contact-icon {
+  width: 30px;
+  height: 30px;
+  flex-basis: 30px;
+  border-color: rgba(255,255,255,.18);
+  font-size: 13px;
+}
+.footer-contact-arrow {
+  margin-left: 2px;
+  color: #aaa9a4;
+  font-size: 13px;
+}
+.footer-contact-link:hover .footer-contact-icon,
+.footer-whatsapp-link:hover .footer-contact-icon {
+  border-color: rgba(255,255,255,.55);
+}
