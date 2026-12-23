@@ -118,43 +118,63 @@
         <p class="section-intro">A focused collection starts with the pieces that earn their place. These are the directions taking shape at VELUSH.</p>
       </div>
 
-      <a class="new-arrivals-feature" href="#collection-categories" aria-label="Explore VELUSH new arrivals">
-        <span class="new-arrivals-kicker">JUST IN / VELUSH EDIT</span>
-        <span class="new-arrivals-title">NEW <em>ARRIVALS</em></span>
-        <span class="new-arrivals-copy">Discover the latest additions to your everyday wardrobe.</span>
-        <span class="new-arrivals-cta">EXPLORE THE COLLECTION <span aria-hidden="true">↗</span></span>
-      </a>
+      <section class="new-arrivals-feature" aria-labelledby="new-arrivals-title">
+        <div class="new-arrivals-copy-block">
+          <p class="new-arrivals-kicker">JUST IN / VELUSH EDIT</p>
+          <h3 class="new-arrivals-title" id="new-arrivals-title">NEW <em>ARRIVALS</em></h3>
+          <p class="new-arrivals-copy">A first look at the pieces shaping your everyday wardrobe. Thoughtful essentials, considered in every detail.</p>
+          <a class="new-arrivals-cta" href="#collection-categories">EXPLORE THE COLLECTION <span aria-hidden="true">↗</span></a>
+          <p class="new-arrivals-footnote">THE EVERYDAY EDIT <span>·</span> COLLECTION PREVIEW</p>
+        </div>
+        <div class="new-arrivals-visual" role="group" aria-label="Illustrated previews of the VELUSH T-shirt, polo and Cubon shirt collections">
+          <article class="arrival-visual-item arrival-visual-tee">
+            <span class="arrival-visual-index">01 / ESSENTIAL</span>
+            <span class="arrival-garment" aria-hidden="true"></span>
+            <span class="arrival-visual-label">THE EVERYDAY TEE</span>
+          </article>
+          <article class="arrival-visual-item arrival-visual-polo">
+            <span class="arrival-visual-index">02 / REFINED</span>
+            <span class="arrival-garment" aria-hidden="true"></span>
+            <span class="arrival-visual-label">THE POLO</span>
+          </article>
+          <article class="arrival-visual-item arrival-visual-cubon">
+            <span class="arrival-visual-index">03 / RELAXED</span>
+            <span class="arrival-garment" aria-hidden="true"></span>
+            <span class="arrival-visual-label">THE CUBON</span>
+          </article>
+        </div>
+      </section>
 
       <div class="collection-grid" id="collection-categories">
-        <article class="collection-card collection-card-tee">
+        <article class="collection-card collection-card-tee" id="category-tshirts">
           <div class="collection-art" aria-hidden="true"><span class="shape shape-tee"></span><span class="art-number">01</span></div>
           <div class="collection-meta"><span>01 / EVERYDAY</span><span>COLLECTION</span></div>
           <h3>T-shirts</h3>
           <p>Clean everyday essentials, made for effortless styling.</p>
         </article>
 
-        <article class="collection-card collection-card-polo">
+        <article class="collection-card collection-card-polo" id="category-polos">
           <div class="collection-art" aria-hidden="true"><span class="shape shape-polo"></span><span class="art-number">02</span></div>
           <div class="collection-meta"><span>02 / REFINED CASUAL</span><span>COLLECTION</span></div>
           <h3>Polo T-shirts</h3>
           <p>A refined balance of structure, ease and comfort.</p>
         </article>
 
-        <article class="collection-card collection-card-cubon">
+        <article class="collection-card collection-card-cubon" id="category-cubon">
           <div class="collection-art" aria-hidden="true"><span class="shape shape-cubon"></span><span class="art-number">03</span></div>
           <div class="collection-meta"><span>03 / SMART CASUAL</span><span>COLLECTION</span></div>
           <h3>Cubon Shirts</h3>
           <p>Relaxed shirt styling with a considered finish.</p>
         </article>
 
-        <article class="collection-card collection-card-punjabi">
+        <article class="collection-card collection-card-punjabi" id="category-punjabi">
           <div class="collection-art" aria-hidden="true"><span class="shape shape-punjabi"></span><span class="art-number">04</span></div>
           <div class="collection-meta"><span>04 / TRADITIONAL</span><span>COLLECTION</span></div>
           <h3>Punjabi</h3>
           <p>Timeless traditional wear with understated elegance.</p>
         </article>
 
-        <article class="collection-card collection-card-shirt">
+        <article class="collection-card collection-card-shirt" id="category-shirts">
           <div class="collection-art" aria-hidden="true"><span class="shape shape-shirt"></span><span class="art-number">05</span></div>
           <div class="collection-meta"><span>05 / EVERYDAY STYLE</span><span>COLLECTION</span></div>
           <h3>Shirts</h3>
@@ -192,11 +212,41 @@
   </main>
 
   <footer class="site-footer">
-    <a class="wordmark wordmark-footer" href="#top" aria-label="VELUSH home"><span class="wordmark-v">V</span>ELUSH<span class="wordmark-caption">PREMIUM WEAR</span></a>
-    <p class="footer-note">A considered wardrobe is taking shape.</p>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="wordmark wordmark-footer" href="#top" aria-label="VELUSH home"><span class="wordmark-v">V</span>ELUSH<span class="wordmark-caption">PREMIUM WEAR</span></a>
+        <p class="footer-note">A considered wardrobe is taking shape.</p>
+        <p class="footer-brand-caption">SIMPLICITY <span>·</span> FORM <span>·</span> FUNCTION</p>
+      </div>
+
+      <nav class="footer-column" aria-label="Explore VELUSH">
+        <h2>EXPLORE</h2>
+        <a href="#collections">Collections</a>
+        <a href="#collection-categories">All categories</a>
+        <a href="#about">Our approach</a>
+        <a href="#launch">Launch notes</a>
+      </nav>
+
+      <nav class="footer-column" aria-label="VELUSH collections">
+        <h2>THE WARDROBE</h2>
+        <a href="#category-tshirts">T-shirts</a>
+        <a href="#category-polos">Polo T-shirts</a>
+        <a href="#category-cubon">Cubon Shirts</a>
+        <a href="#category-punjabi">Punjabi</a>
+        <a href="#category-shirts">Shirts</a>
+      </nav>
+
+      <div class="footer-column footer-connect">
+        <h2>STAY IN THE LOOP</h2>
+        <p>Follow the VELUSH journey as the first collection takes shape.</p>
+        <a class="footer-launch-link" href="#launch">DISCOVER THE LAUNCH <span aria-hidden="true">↗</span></a>
+        <span class="footer-connect-note">Official social and support links will be added before launch.</span>
+      </div>
+    </div>
+
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> VELUSH. All rights reserved.</span>
-      <span>BRAND PREVIEW — NOT YET ACCEPTING ORDERS</span>
+      <span>PRE-LAUNCH EDITION — ORDERS NOT YET OPEN</span>
       <a href="#top">BACK TO TOP ↑</a>
     </div>
   </footer>
