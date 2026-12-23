@@ -797,3 +797,320 @@ body, .site-header, .ticker, .collections-section, .collection-art,
 .about-section, .new-arrivals-feature, .launch-section, .site-footer {
   transition: background-color .38s ease, color .38s ease, border-color .38s ease;
 }
+
+
+/* VELUSH premium New Arrivals editorial layout */
+.new-arrivals-feature {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  align-items: stretch;
+  gap: clamp(28px, 4.5vw, 64px);
+  max-width: var(--content);
+  min-height: 390px;
+  margin: 0 auto 48px;
+  padding: clamp(28px, 4.2vw, 58px);
+  border: 1px solid rgba(255,255,255,.08);
+  color: #f5f4ef;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(166,164,154,.14), transparent 36%),
+    linear-gradient(125deg, #111210 0%, #1b1c19 58%, #10110f 100%);
+  overflow: hidden;
+  transition: background .3s ease, border-color .3s ease;
+}
+.new-arrivals-feature:hover {
+  border-color: rgba(255,255,255,.17);
+  background:
+    radial-gradient(circle at 82% 18%, rgba(166,164,154,.19), transparent 38%),
+    linear-gradient(125deg, #151613 0%, #20211e 58%, #111210 100%);
+}
+.new-arrivals-copy-block {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+}
+.new-arrivals-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 22px;
+  color: #aaa9a4;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .22em;
+}
+.new-arrivals-kicker::before {
+  width: 26px;
+  height: 1px;
+  background: #aaa9a4;
+  content: "";
+}
+.new-arrivals-title {
+  margin: 0;
+  color: #f5f4ef;
+  font-size: clamp(38px, 5.1vw, 68px);
+  font-weight: 450;
+  letter-spacing: -.065em;
+  line-height: .96;
+}
+.new-arrivals-title em {
+  color: #aaa9a4;
+  font-family: var(--serif);
+  font-weight: 400;
+}
+.new-arrivals-copy {
+  max-width: 360px;
+  margin: 22px 0 0;
+  color: #bcbcb6;
+  font-size: 12px;
+  line-height: 1.85;
+}
+.new-arrivals-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 30px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(245,244,239,.6);
+  color: #f5f4ef;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  transition: gap .2s ease, color .2s ease;
+}
+.new-arrivals-cta:hover { gap: 25px; color: #c9c7be; }
+.new-arrivals-cta span { color: #aaa9a4; font-size: 16px; }
+.new-arrivals-footnote {
+  margin: 38px 0 0;
+  color: #777871;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+.new-arrivals-footnote span { padding: 0 5px; color: #aaa9a4; }
+.new-arrivals-visual {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  grid-template-rows: repeat(2, minmax(145px, 1fr));
+  gap: 10px;
+  min-width: 0;
+  min-height: 310px;
+}
+.arrival-visual-item {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.1);
+  background: linear-gradient(145deg, #dcd9d1, #aaa79f);
+}
+.arrival-visual-item::before {
+  position: absolute;
+  width: 76%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(255,255,255,.42);
+  border-radius: 50%;
+  content: "";
+}
+.arrival-visual-tee {
+  grid-row: 1 / span 2;
+  background: linear-gradient(145deg, #dedbd4, #aaa79e);
+}
+.arrival-visual-polo { background: linear-gradient(145deg, #77766f, #353632); }
+.arrival-visual-cubon { background: linear-gradient(145deg, #c7c2b7, #817d73); }
+.arrival-visual-index, .arrival-visual-label {
+  position: absolute;
+  z-index: 2;
+  left: 13px;
+  color: rgba(27,27,24,.72);
+  font-size: 7px;
+  font-weight: 750;
+  letter-spacing: .14em;
+}
+.arrival-visual-index { top: 12px; }
+.arrival-visual-label { bottom: 12px; }
+.arrival-visual-polo .arrival-visual-index,
+.arrival-visual-polo .arrival-visual-label { color: rgba(255,255,255,.76); }
+.arrival-garment {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 58%;
+  height: 62%;
+  background: linear-gradient(135deg, #fffefa, #c6c2b8);
+  clip-path: polygon(24% 0, 42% 0, 50% 9%, 58% 0, 76% 0, 100% 20%, 86% 43%, 76% 37%, 76% 100%, 24% 100%, 24% 37%, 14% 43%, 0 20%);
+  filter: drop-shadow(12px 18px 13px rgba(0,0,0,.2));
+  transition: transform .35s ease;
+}
+.arrival-visual-item:hover .arrival-garment { transform: translateY(-5px) scale(1.035); }
+.arrival-visual-polo .arrival-garment {
+  width: 55%;
+  height: 60%;
+  background: linear-gradient(135deg, #292a27, #090a09);
+}
+.arrival-visual-cubon .arrival-garment {
+  width: 57%;
+  height: 60%;
+  background: linear-gradient(135deg, #ece9df, #a7a296);
+  clip-path: polygon(24% 0, 42% 0, 50% 10%, 58% 0, 76% 0, 100% 19%, 86% 42%, 76% 36%, 76% 100%, 24% 100%, 24% 36%, 14% 42%, 0 19%);
+}
+.arrival-visual-polo .arrival-garment::before,
+.arrival-visual-cubon .arrival-garment::before {
+  position: absolute;
+  top: 8%;
+  left: 48%;
+  width: 4%;
+  height: 24%;
+  border-left: 1px solid rgba(40,40,36,.6);
+  border-right: 1px solid rgba(40,40,36,.6);
+  content: "";
+}
+.arrival-visual-polo .arrival-garment::before { border-color: rgba(235,235,228,.55); }
+
+/* VELUSH premium footer */
+.site-footer {
+  padding: 62px var(--gutter) 20px;
+  color: #efeee9;
+  background: var(--footer-bg);
+}
+.footer-main {
+  display: grid;
+  grid-template-columns: minmax(230px, 1.35fr) minmax(120px, .68fr) minmax(145px, .82fr) minmax(190px, 1fr);
+  gap: clamp(24px, 4vw, 58px);
+  max-width: var(--content);
+  margin: 0 auto;
+  padding-bottom: 54px;
+}
+.footer-brand { min-width: 0; }
+.footer-brand .wordmark { font-size: 24px; }
+.footer-brand .footer-note {
+  max-width: 250px;
+  margin: 22px 0 18px;
+  color: #b0afa8;
+  font-size: 19px;
+  line-height: 1.45;
+}
+.footer-brand-caption {
+  margin: 0;
+  color: #777871;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+.footer-brand-caption span { padding: 0 4px; color: #aaa9a4; }
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+.footer-column h2 {
+  margin: 3px 0 10px;
+  color: #aaa9a4;
+  font-size: 8px;
+  font-weight: 750;
+  letter-spacing: .2em;
+}
+.footer-column > a:not(.footer-launch-link) {
+  color: #c5c4bd;
+  font-size: 11px;
+  transition: color .2s ease, transform .2s ease;
+}
+.footer-column > a:not(.footer-launch-link):hover {
+  color: #fff;
+  transform: translateX(3px);
+}
+.footer-connect p {
+  max-width: 230px;
+  margin: 0;
+  color: #a09f98;
+  font-size: 11px;
+  line-height: 1.8;
+}
+.footer-launch-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 6px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid rgba(255,255,255,.42);
+  color: #f5f4ef;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+.footer-launch-link span { color: #aaa9a4; font-size: 14px; }
+.footer-connect-note {
+  max-width: 230px;
+  margin-top: 7px;
+  color: #777871;
+  font-size: 8px;
+  line-height: 1.7;
+}
+.footer-bottom {
+  max-width: var(--content);
+  margin: 0 auto;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255,255,255,.18);
+  color: #96958f;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: .1em;
+}
+.footer-bottom a { color: #d4d3cd; transition: color .2s ease; }
+.footer-bottom a:hover { color: #fff; }
+
+@media (max-width: 1000px) {
+  .new-arrivals-feature {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: 24px;
+    padding: 34px;
+  }
+  .new-arrivals-visual { min-height: 280px; }
+  .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .new-arrivals-feature {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 28px 22px;
+  }
+  .new-arrivals-visual {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: minmax(175px, auto);
+    min-height: 175px;
+    gap: 7px;
+  }
+  .arrival-visual-tee { grid-row: auto; }
+  .arrival-visual-index, .arrival-visual-label {
+    left: 7px;
+    font-size: 6px;
+    letter-spacing: .08em;
+  }
+  .arrival-visual-index { top: 8px; }
+  .arrival-visual-label { bottom: 8px; }
+  .arrival-garment { width: 67%; height: 52%; }
+  .arrival-visual-polo .arrival-garment,
+  .arrival-visual-cubon .arrival-garment { width: 65%; height: 52%; }
+  .new-arrivals-footnote { margin-top: 28px; }
+  .site-footer { padding-top: 48px; }
+  .footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 22px;
+    padding-bottom: 38px;
+  }
+  .footer-brand, .footer-connect { grid-column: 1 / -1; }
+}
+@media (max-width: 380px) {
+  .new-arrivals-visual { grid-template-rows: minmax(145px, auto); }
+  .arrival-visual-index, .arrival-visual-label { font-size: 5px; }
+  .footer-main { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+}
