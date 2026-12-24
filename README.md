@@ -112,10 +112,6 @@ See [the setup guide](docs/SETUP-PHASES-1-3.md), [the test plan](docs/TEST-PLAN.
 - The initial release supports COD only. bKash, Nagad, cards and other online payments are not implemented.
 - Customer names, phone numbers, email addresses and delivery addresses are private order information. Restrict access and retention.
 
-## Design and imagery references
-
-See [the VELUSH design and image reference pack](docs/DESIGN-REFERENCE-PACK.md) for product-photo samples from the `velush-demo` repository, homepage campaign guidance, external visual references and asset-rights checks. The samples are reference material only and are not live catalogue products.
-
 ## Product and asset rights
 
 The project owner has stated that Splayd's IT department permitted reuse of some website code. The original source files remain in `reference/splayd-source/` for reference and are not loaded by the VELUSH storefront. That statement does not establish rights to Splayd logos, photography, copy, customer data, merchant settings or third-party services. Keep written permission and confirm its scope before adapting any reference material. See `THIRD-PARTY-NOTICES.md`.
