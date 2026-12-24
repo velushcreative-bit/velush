@@ -16,7 +16,8 @@ The current preview includes:
 - Early collection categories for T-shirts, polos and everyday layers.
 - A short explanation of the VELUSH design approach.
 - A mobile navigation menu, basic accessibility support and a persistent light/dark theme switch.
-- Lightweight 3D-inspired scroll reveals, subtle banner parallax and pointer-based collection-card tilt.
+- Lightweight 3D-inspired scroll reveals and desktop-only pointer effects, throttled to animation frames.
+- Mobile-first layouts with reduced decorative motion, lazy-loaded secondary hero images and accessible touch targets.
 - No external JavaScript libraries or build tools.
 
 The collection cards describe the planned direction only. They are not real product listings.
