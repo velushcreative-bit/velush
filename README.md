@@ -12,6 +12,7 @@ The current preview includes:
 
 - A VELUSH wordmark treatment and responsive navigation.
 - An editorial-style homepage with a black, white and silver visual direction.
+- A responsive campaign hero with editable HTML copy and a three-image product-photo composition.
 - Early collection categories for T-shirts, polos and everyday layers.
 - A short explanation of the VELUSH design approach.
 - A mobile navigation menu, basic accessibility support and a persistent light/dark theme switch.
