@@ -1,7 +1,0 @@
-# Replace this placeholder with the actual Supabase project reference before linking/deploying.
-project_id = "YOUR_SUPABASE_PROJECT_REF"
-
-[functions.create-order]
-# Guest checkout is protected inside the function by Cloudflare Turnstile,
-# strict request-origin validation and server-side order validation.
-verify_jwt = false
