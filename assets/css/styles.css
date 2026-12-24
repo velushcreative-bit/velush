@@ -1026,108 +1026,6 @@ body, .site-header, .ticker, .collections-section, .collection-art,
 
 /* Mobile layout */
 @media (max-width: 700px) {
-  .site-header { min-height: 74px; }
-  .desktop-nav, .header-link { display: none; }
-  .menu-toggle {
-    display: grid; gap: 6px; width: 42px; height: 42px; place-content: center;
-    border: 1px solid var(--line); background: transparent; cursor: pointer;
-  }
-  .menu-toggle span { display: block; width: 16px; height: 1px; background: var(--ink); transition: transform .2s ease; }
-  .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
-  .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
-  .mobile-nav {
-    position: absolute; top: 100%; left: 0; right: 0; z-index: 25;
-    display: grid; gap: 0; padding: 8px var(--gutter) 18px;
-    border-bottom: 1px solid var(--line); background: var(--paper-light);
-  }
-  .mobile-nav[hidden] { display: none; }
-  .mobile-nav a { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 11px; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; }
-  .hero-copy { padding: 0; }
-  .section-heading { display: block; margin-bottom: 34px; }
-  .section-intro { margin-top: 24px; }
-  
-  
-  .about-content { padding: 76px 0 58px; }
-  .about-description { margin-left: 0; }
-  .values-grid { grid-template-columns: 1fr; gap: 28px; }
-  .value-item p { max-width: 420px; }
-  .launch-section { padding-top: 88px; padding-bottom: 82px; }
-  .footer-bottom { flex-direction: column; }
-
-  .hero {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 34px;
-    min-height: 0;
-    padding: 52px var(--gutter) 48px;
-  }
-  .hero-copy { width: 100%; }
-  .hero-copy .eyebrow { margin-bottom: 19px; }
-  .hero h1 { font-size: clamp(54px, 13vw, 76px); }
-  .hero-description { margin-top: 19px; font-size: 14px; }
-  .hero-actions { gap: 18px; margin-top: 24px; }
-  .hero-footnote { margin-top: 30px; }
-  .hero-gallery {
-    grid-template-columns: repeat(2, minmax(0,1fr));
-    grid-template-rows: auto auto;
-    gap: 10px;
-    width: 100%;
-    max-width: none;
-    aspect-ratio: auto;
-    margin: 0;
-  }
-  .hero-gallery-item-main {
-    grid-column: 1 / -1;
-    grid-row: auto;
-    aspect-ratio: 4 / 3;
-  }
-  .hero-gallery-item-secondary,
-  .hero-gallery-item-tertiary { aspect-ratio: 4 / 5; }
-  .hero-gallery-item-main .hero-banner-image { transform: none; will-change: auto; }
-  .hero-gallery-item-main:hover .hero-banner-image { transform: none; }
-
-  
-
-  .collection-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 26px 12px;
-  }
-
-  
-  .theme-toggle-caption { display: none; }
-
-  .new-arrivals-feature {
-    grid-template-columns: 1fr;
-    gap: 28px;
-    padding: 28px 22px;
-  }
-  .new-arrivals-visual {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: minmax(175px, auto);
-    min-height: 175px;
-    gap: 7px;
-  }
-  .arrival-visual-tee { grid-row: auto; }
-  .arrival-visual-index, .arrival-visual-label {
-    left: 7px;
-    font-size: 6px;
-    letter-spacing: .08em;
-  }
-  .arrival-visual-index { top: 8px; }
-  .arrival-visual-label { bottom: 8px; }
-  .arrival-garment { width: 67%; height: 52%; }
-  .arrival-visual-polo .arrival-garment,
-  .arrival-visual-cubon .arrival-garment { width: 65%; height: 52%; }
-  .new-arrivals-footnote { margin-top: 28px; }
-  .site-footer { padding-top: 48px; }
-  .footer-main {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 36px 22px;
-    padding-bottom: 38px;
-  }
-  .footer-brand, .footer-connect { grid-column: 1 / -1; }
-
   .site-header {
     min-height: 68px;
     gap: 8px;
@@ -1145,6 +1043,7 @@ body, .site-header, .ticker, .collections-section, .collection-art,
     font-size: 7px;
     letter-spacing: .12em;
   }
+  .desktop-nav, .header-link { display: none; }
   .theme-toggle {
     min-width: 44px;
     min-height: 44px;
@@ -1154,21 +1053,86 @@ body, .site-header, .ticker, .collections-section, .collection-art,
   .theme-toggle-caption { display: none; }
   .theme-rocker { width: 52px; height: 32px; }
   .menu-toggle {
+    display: grid;
     flex: 0 0 44px;
+    place-content: center;
+    gap: 6px;
     width: 44px;
-    min-height: 44px;
     height: 44px;
+    border: 1px solid var(--line);
+    background: transparent;
   }
-  .mobile-nav { padding: 8px 18px 16px; }
+  .menu-toggle span {
+    display: block;
+    width: 16px;
+    height: 1px;
+    background: var(--ink);
+    transition: transform .2s ease;
+  }
+  .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+
+  .mobile-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 25;
+    display: grid;
+    gap: 0;
+    padding: 8px 18px 16px;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper-light);
+  }
+  .mobile-nav[hidden] { display: none; }
   .mobile-nav a {
     display: flex;
     align-items: center;
     min-height: 46px;
     padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: .12em;
+    text-transform: uppercase;
   }
 
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 34px;
+    min-height: 0;
+    padding: 52px var(--gutter) 48px;
+  }
+  .hero-copy { width: 100%; padding: 0; }
+  .hero-copy .eyebrow { margin-bottom: 19px; }
+  .hero h1 { font-size: clamp(54px, 13vw, 76px); }
+  .hero-description { margin-top: 19px; font-size: 14px; }
+  .hero-actions { gap: 18px; margin-top: 24px; }
+  .hero-footnote { margin-top: 30px; }
+  .hero-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    gap: 10px;
+    width: 100%;
+    max-width: none;
+    aspect-ratio: auto;
+    margin: 0;
+  }
+  .hero-gallery-item-main {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    aspect-ratio: 4 / 3;
+  }
+  .hero-gallery-item-secondary,
+  .hero-gallery-item-tertiary { aspect-ratio: 4 / 5; }
+  .hero-gallery-item-main .hero-banner-image { transform: none; will-change: auto; }
+  .hero-gallery-item-main:hover .hero-banner-image { transform: none; }
+  .hero-gallery-item img { transition: none; }
+
   .section { padding-top: 58px; padding-bottom: 58px; }
-  .section-heading { margin-bottom: 26px; }
+  .section-heading { display: block; margin-bottom: 26px; }
   .section-heading h2 { font-size: clamp(34px, 8.5vw, 48px); }
   .section-intro { margin-top: 16px; font-size: 12px; }
 
@@ -1189,59 +1153,80 @@ body, .site-header, .ticker, .collections-section, .collection-art,
   }
 
   .new-arrivals-feature {
+    grid-template-columns: 1fr;
     gap: 20px;
     margin-bottom: 30px;
     padding: 24px 18px;
   }
   .new-arrivals-visual {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-rows: minmax(145px, auto);
-    gap: 8px;
     min-height: 145px;
+    gap: 8px;
   }
-  .arrival-visual-index,
-  .arrival-visual-label {
+  .arrival-visual-tee { grid-row: auto; }
+  .arrival-visual-index, .arrival-visual-label {
     left: 7px;
     font-size: 6px;
     letter-spacing: .07em;
   }
+  .arrival-visual-index { top: 8px; }
+  .arrival-visual-label { bottom: 8px; }
   .arrival-garment,
   .arrival-visual-polo .arrival-garment,
   .arrival-visual-cubon .arrival-garment {
     width: 68%;
     height: 52%;
   }
+  .new-arrivals-footnote { margin-top: 28px; }
 
   .about-section { padding-bottom: 64px; }
   .about-content { padding: 64px 0 48px; }
-  .about-content h2 { font-size: clamp(40px, 10vw, 58px); }
-  .about-description { margin-top: 22px; font-size: 12px; }
-  .values-grid { gap: 22px; padding-top: 24px; }
+  .about-description { margin-left: 0; margin-top: 22px; font-size: 12px; }
+  .values-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding-top: 24px;
+  }
+  .value-item p { max-width: 420px; }
 
   .launch-section { padding: 70px var(--gutter) 64px; }
   .launch-section h2 { font-size: clamp(34px, 8.5vw, 50px); }
   .launch-copy { font-size: 12px; }
 
-  .footer-main { gap: 28px 18px; padding-bottom: 34px; }
+  .site-footer { padding-top: 48px; }
+  .footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 18px;
+    padding-bottom: 34px;
+  }
+  .footer-brand, .footer-connect { grid-column: 1 / -1; }
   .footer-column { gap: 10px; }
   .footer-column > a:not(.footer-launch-link) { min-height: 28px; }
   .footer-contact-link, .footer-whatsapp-link { min-height: 44px; }
-  .footer-bottom { gap: 12px; padding-top: 16px; font-size: 7px; line-height: 1.6; }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 16px;
+    font-size: 7px;
+    line-height: 1.6;
+  }
 
-  /* Phones do not need hover-only 3D layers or scroll parallax. */
+  /* Phones do not need hover-only 3D layers, filters or scroll parallax. */
   .collection-card, .new-arrivals-feature { perspective: none; transform-style: flat; }
   .collection-card .shape,
   .collection-card:hover .shape,
   .arrival-garment,
-  .arrival-visual-item:hover .arrival-garment {
+  .arrival-visual-item:hover .arrival-garment,
+  .new-arrivals-title,
+  .new-arrivals-kicker,
+  .new-arrivals-copy,
+  .new-arrivals-cta {
     transform: none;
     transition: none;
+    filter: none;
   }
   .collection-card:hover .collection-art { box-shadow: none; }
-  .hero-gallery-item img { transition: none; }
-  .hero-gallery-item-main .hero-banner-image {
-    transform: none;
-    will-change: auto;
-  }
   .button:hover,
   .hero-gallery-item:hover img,
   .new-arrivals-cta:hover,
@@ -1249,25 +1234,6 @@ body, .site-header, .ticker, .collections-section, .collection-art,
   .footer-whatsapp-link:hover {
     transform: none;
   }
-
-  /* Low-power touch layout: remove decorative layers and filters. */
-.collection-card,
-.new-arrivals-feature { perspective: none; transform-style: flat; }
-.collection-card .shape,
-.collection-card:hover .shape,
-.arrival-garment,
-.arrival-visual-item:hover .arrival-garment,
-.new-arrivals-title,
-.new-arrivals-kicker,
-.new-arrivals-copy,
-.new-arrivals-cta {
-  transform: none;
-  transition: none;
-  filter: none;
-}
-.collection-card:hover .collection-art { box-shadow: none; }
-.hero-gallery-item img { transition: none; }
-.hero-gallery-item-main .hero-banner-image { transform: none; will-change: auto; }
 }
 
 /* Small phones */
