@@ -1,134 +1,120 @@
 # VELUSH — Premium Wear
 
-VELUSH is a clothing brand project focused on a calm, refined and easy-to-use online shopping experience. The visual direction is **luxury minimal**: black, white, soft neutrals and restrained silver details.
+VELUSH is a Bangladesh-focused clothing brand project with a restrained, premium visual direction. This repository now contains the original brand foundation plus the first three implementation phases for a catalogue-led storefront and Cash on Delivery ordering.
 
-This repository is the starting point for the VELUSH website. It includes an original brand preview and keeps the Splayd code shared with the project owner in a separate reference folder.
+> **Launch status:** this is still a development build. The storefront and admin dashboard require a configured Supabase project, real approved product data, deployed Edge Function secrets, and staging tests before they can accept real orders. Do not treat a successful GitHub Pages deployment as a production-ready store.
 
-## What is here right now?
+## What is included
 
-The homepage is an early **brand and storefront preview**, not a finished online shop.
+### Phase 1 — Storefront
+- Responsive VELUSH homepage with the existing campaign banner.
+- Product catalogue loaded from Supabase, with category filtering, search and sorting.
+- Product detail pages with size/colour variants, live availability and pricing.
+- Shopping bag stored locally in the visitor's browser.
+- Draft shipping, returns and privacy pages that require owner review.
 
-The current preview includes:
+### Phase 2 — Commerce foundation
+- Guest checkout with Cash on Delivery only.
+- Server-side price, delivery fee and stock validation.
+- Database transaction locks for variant stock reservation.
+- Checkout idempotency to reduce duplicate orders after retries.
+- Cloudflare Turnstile bot challenge on the guest checkout function.
+- Database rules for cancelling eligible unshipped orders and restoring reserved stock once.
 
-- A VELUSH wordmark treatment and responsive navigation.
-- An editorial-style homepage with a black, white and silver visual direction.
-- Early collection categories for T-shirts, polos and everyday layers.
-- A short explanation of the VELUSH design approach.
-- A mobile navigation menu, basic accessibility support and a persistent light/dark theme switch.
-- Lightweight 3D-inspired scroll reveals, subtle banner parallax and pointer-based collection-card tilt.
-- No external JavaScript libraries or build tools.
+### Phase 3 — Admin dashboard
+- Supabase Auth sign-in for provisioned administrators.
+- Admin-only database access enforced by Row Level Security and the `app_metadata.role = admin` claim.
+- Product creation, editing, archiving and image uploads.
+- Variant/SKU and stock management.
+- Order fulfilment and Cash on Delivery payment-status management.
+- Customer directory derived from order records.
+- A dashboard overview with catalogue, order, sales and inventory summaries.
 
-The collection cards describe the planned direction only. They are not real product listings.
+## Technology and hosting
 
-## What is not ready yet?
+- Static frontend: HTML, CSS and native JavaScript modules.
+- Hosting: GitHub Pages can publish the frontend, but it does not provide a database, authentication, server-side functions or order processing.
+- Backend: Supabase Database, Auth, Storage and Edge Functions.
+- Checkout protection: Cloudflare Turnstile. Turnstile is bot mitigation, not a complete rate limiter.
 
-The current preview does **not** accept orders. These features still need to be designed, connected and tested:
+The package does not add a Shopify implementation. Keep one commerce architecture rather than mixing Shopify checkout with this custom Supabase backend.
 
-- Real product information, sizes, colours, prices and stock.
-- Product detail and collection pages.
-- A working shopping cart.
-- Customer accounts and order history.
-- Secure checkout and payment processing.
-- Order management and inventory tools.
-- Delivery, return, privacy and other store policies.
-- Customer support details and official social links.
-
-Do not present this preview as a live store or collect customer payments through it.
-
-## Design direction
-
-| Area | VELUSH direction |
-|---|---|
-| Brand feel | Refined, simple and modern |
-| Colours | Black, white, warm neutrals and subtle silver |
-| Typography | Clear sans-serif text with editorial serif accents |
-| Product focus | T-shirts, polos, shirts and everyday layers |
-| Main market | Bangladesh |
-| Currency for the future store | BDT (৳), subject to final commerce setup |
-| Experience | Responsive, straightforward and accessible |
-
-The current wordmark is a temporary text treatment. Add the approved VELUSH logo and brand assets when they are ready.
-
-## Project structure
+## Repository structure
 
 ```text
 .
 ├── index.html
+├── product.html
+├── cart.html
+├── checkout.html
+├── admin.html
 ├── assets/
 │   ├── css/
-│   │   └── styles.css
+│   │   ├── styles.css          # original brand-preview styles
+│   │   ├── store.css           # storefront and commerce-page styles
+│   │   └── admin.css           # admin workspace dashboard
+│   ├── images/
+│   │   └── velush-home-banner.webp  # retained existing campaign banner
 │   └── js/
-│       └── main.js
+│       ├── main.js             # original preview interactions
+│       ├── config.js           # public Supabase and Turnstile config only
+│       ├── client.js
+│       ├── store.js
+│       ├── product.js
+│       ├── cart.js
+│       ├── checkout.js
+│       └── admin.js
+├── policies/                   # draft policy pages; owner review required
+├── supabase/
+│   ├── config.toml
+│   ├── migrations/
+│   └── functions/create-order/
 ├── docs/
+│   ├── ROADMAP.md
 │   ├── LAUNCH-CHECKLIST.md
-│   └── ROADMAP.md
-├── reference/
-│   └── splayd-source/
-│       └── (source files shared for reference)
-├── THIRD-PARTY-NOTICES.md
-├── .editorconfig
-├── .gitignore
-└── .nojekyll
+│   ├── SETUP-PHASES-1-3.md
+│   └── TEST-PLAN.md
+├── reference/splayd-source/    # reference material only; not loaded by the storefront
+└── THIRD-PARTY-NOTICES.md
 ```
 
-## Run the preview on your computer
+## Local development
 
-You do not need Node.js, a package manager or a build step for the current preview.
-
-1. Download or clone this repository.
-2. Open the project folder in VS Code.
-3. Open a terminal in the project folder.
-4. Run:
+Serve the repository from its root folder. Do not open the HTML files directly because the JavaScript uses ES modules.
 
 ```bash
 python -m http.server 8000
 ```
 
-5. Visit [http://localhost:8000](http://localhost:8000).
+Open `http://localhost:8000`.
 
-You can also open index.html directly in a browser, but a local server is better for testing.
+## Required setup before testing checkout or admin
 
-## Publishing the preview
+1. Create a VELUSH-owned Supabase project.
+2. Set the project's URL, public publishable/anon key and Turnstile site key in `assets/js/config.js`.
+3. Apply `supabase/migrations/202612240001_velush_store.sql`.
+4. Provision the first administrator using the owner-only instructions in `docs/SETUP-PHASES-1-3.md`.
+5. Set the Edge Function secrets and deploy `create-order`.
+6. Use the staging checklist in `docs/TEST-PLAN.md` before taking any real order.
+7. Add only verified VELUSH products, photographs, descriptions, prices, variants, SKUs and stock.
+8. Complete and approve all policy, contact, delivery and customer-support information.
 
-The current homepage is a static website and can be published with GitHub Pages or another static host. GitHub Pages will only publish the preview; it does not provide product management, a database, customer accounts, orders or payment processing.
+See [the setup guide](docs/SETUP-PHASES-1-3.md), [the test plan](docs/TEST-PLAN.md), and [the launch checklist](docs/LAUNCH-CHECKLIST.md).
 
-For a real Shopify store, the project needs a complete Shopify theme source (Liquid layouts, templates, sections, snippets, settings and locale files) and the store's own Shopify configuration. A captured homepage is not a replacement for that theme.
+## Important security boundaries
 
-## How the Splayd reference code is handled
+- `assets/js/config.js` may contain only the public Supabase publishable/anon key and the public Turnstile site key.
+- Never commit Supabase secret/service-role keys, Turnstile secret keys, passwords, private customer exports or merchant credentials.
+- The admin role must be granted by a trusted project owner through Supabase `app_metadata`. Do not grant it from browser code or user-editable metadata.
+- Keep Row Level Security enabled. Do not add a public write policy for orders, products, variants or customer records.
+- Checkout uses server-side database logic; browser-supplied prices and totals are not authoritative.
+- Configure effective request rate limits at an edge you control before public launch. The default GitHub Pages hostname is not automatically protected by a Cloudflare WAF.
+- The initial release supports COD only. bKash, Nagad, cards and other online payments are not implemented.
+- Customer names, phone numbers, email addresses and delivery addresses are private order information. Restrict access and retention.
 
-The project owner has stated that Splayd's IT department gave permission to use some of its website code and shared files for this project. Those original files have been moved under:
+## Product and asset rights
 
-`reference/splayd-source/`
-
-They are kept separate from the VELUSH homepage and are not loaded by the new preview.
-
-Use the reference code only within the permission actually granted. Permission to reuse code does not automatically mean that Splayd's logo, product photos, product descriptions, social accounts, customer information, analytics identifiers, merchant settings or payment credentials may be reused. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
-
-Keep a copy of the written permission and confirm its scope before publishing adapted source code. Do not commit private correspondence, passwords or credentials.
-
-## Appearance and theme preferences
-
-The header includes an accessible day/night rocker switch. It starts with the visitor's saved theme, or follows the device colour preference on a first visit. A visitor's selection is stored locally in the browser and does not require an account or external service. The switch supports keyboard activation and keeps the layout usable on mobile.
-
-## Motion and performance
-
-The homepage uses CSS perspective transforms and small native JavaScript interactions rather than a heavy WebGL scene. Scroll reveals use IntersectionObserver, the banner parallax is throttled with requestAnimationFrame, and pointer tilt is enabled only for mouse-like devices. Reduced-motion preferences disable the effects. If the site grows into interactive 3D product configurators, evaluate a dedicated WebGL library separately and only after product assets are available.
-
-## Development roadmap
-
-1. **Confirm the brand** — finalize the VELUSH logo, colours, fonts, product photography and brand writing.
-2. **Prepare the catalogue** — add verified products, product images, sizes, colour options, descriptions and prices.
-3. **Choose the store platform** — decide whether the production store will use Shopify or a custom backend.
-4. **Build the store pages** — create collection pages, product pages, search, cart, policies and customer support pages.
-5. **Connect commerce safely** — configure inventory, orders, delivery and approved payment providers using VELUSH-owned accounts.
-6. **Test before launch** — check mobile and desktop, accessibility, speed, SEO, checkout, payment results, order notifications and privacy.
-7. **Launch** — connect the approved VELUSH domain only after the full purchase journey has passed testing.
-
-See [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/LAUNCH-CHECKLIST.md](docs/LAUNCH-CHECKLIST.md) for the next steps.
-
-## Important
-
-This is an active development project. The current GitHub Pages-compatible preview is not a complete e-commerce platform. Never add payment secrets, private API keys, service-role keys, passwords or customer data to this public repository.
+The project owner has stated that Splayd's IT department permitted reuse of some website code. The original source files remain in `reference/splayd-source/` for reference and are not loaded by the VELUSH storefront. That statement does not establish rights to Splayd logos, photography, copy, customer data, merchant settings or third-party services. Keep written permission and confirm its scope before adapting any reference material. See `THIRD-PARTY-NOTICES.md`.
 
 ---
 
