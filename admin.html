@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172337">
+  <meta name="robots" content="noindex,nofollow">
+  <title>VELUSH Admin Workspace</title>
+  <link rel="stylesheet" href="assets/css/admin-demo.css">
+  <script src="assets/js/admin-demo.js" defer></script>
+</head>
+<body class="admin-demo-body">
+  <a class="skip-link" href="#view-root">Skip to dashboard</a>
+
+  <section class="login-screen" id="login-screen" aria-labelledby="login-title">
+    <div class="login-brand"><span class="brand-mark">V</span><span><strong>VELUSH</strong><small>ADMIN WORKSPACE</small></span></div>
+    <div class="login-card">
+      <p class="eyebrow">PRIVATE PREVIEW</p>
+      <h1 id="login-title">Welcome <em>back.</em></h1>
+      <p class="muted">Sign in to preview the VELUSH administration dashboard.</p>
+      <form id="login-form">
+        <label>Username<input name="username" autocomplete="username" required value=""></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary-button full-width" type="submit">Sign in <span>↗</span></button>
+        <p class="form-message" id="login-message" role="alert"></p>
+      </form>
+      <div class="demo-credentials"><strong>TEST ACCESS</strong><span>Username: <b>admin</b></span><span>Password: <b>1234</b></span></div>
+    </div>
+    <p class="login-footnote">DEMO ONLY · NO REAL CUSTOMER OR PAYMENT DATA</p>
+  </section>
+
+  <div class="app-shell" id="admin-app" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="sidebar-brand" href="index.html" aria-label="VELUSH storefront">
+        <span class="brand-mark">V</span><span><strong>VELUSH</strong><small>PREMIUM WEAR</small></span>
+      </a>
+      <div class="sidebar-section-label">OVERVIEW</div>
+      <nav class="side-nav" aria-label="Main admin navigation">
+        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+        <button class="nav-link" data-page="orders"><span class="nav-icon">▣</span>Orders<span class="nav-count" id="open-order-count">0</span></button>
+        <button class="nav-link" data-page="products"><span class="nav-icon">◇</span>Products</button>
+        <button class="nav-link" data-page="customers"><span class="nav-icon">♙</span>Customers</button>
+        <button class="nav-link" data-page="finance"><span class="nav-icon">৳</span>Finance</button>
+      </nav>
+      <div class="sidebar-section-label management-label">MANAGEMENT</div>
+      <nav class="side-nav" aria-label="Management navigation">
+        <button class="nav-link" data-page="messages"><span class="nav-icon">◌</span>Messages<span class="nav-count message-count">3</span></button>
+        <button class="nav-link" data-page="calendar"><span class="nav-icon">▦</span>Calendar</button>
+        <button class="nav-link" data-page="reports"><span class="nav-icon">▤</span>Reports</button>
+        <button class="nav-link" data-page="history"><span class="nav-icon">↺</span>History</button>
+      </nav>
+      <div class="sidebar-section-label management-label">SUPPORT</div>
+      <nav class="side-nav" aria-label="Support navigation">
+        <button class="nav-link" data-page="support"><span class="nav-icon">ⓘ</span>Help &amp; Support</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-user"><span class="user-avatar">A</span><span><strong>Admin</strong><small>Demo account</small></span><button id="sign-out" title="Sign out" aria-label="Sign out">⇥</button></div>
+        <div class="sidebar-demo-note"><span class="status-dot"></span> Demo mode · Local data only</div>
+      </div>
+    </aside>
+
+    <div class="mobile-scrim" id="mobile-scrim" hidden></div>
+    <section class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation" aria-expanded="false">☰</button>
+          <div class="topbar-title" id="topbar-title">Dashboard</div>
+          <label class="global-search"><span>⌕</span><input id="global-search" type="search" placeholder="Search orders, products, customers..." aria-label="Search dashboard"></label>
+        </div>
+        <div class="topbar-actions">
+          <span class="demo-pill"><i></i> DEMO</span>
+          <button class="top-icon" id="notification-toggle" aria-label="Toggle notifications" aria-expanded="true">♧<span class="notification-dot"></span></button>
+          <button class="profile-button" id="profile-button"><span class="profile-avatar">A</span><span><strong>Administrator</strong><small>Store manager</small></span><span class="chevron">⌄</span></button>
+        </div>
+      </header>
+
+      <div class="content-layout">
+        <main class="view-root" id="view-root" tabindex="-1"></main>
+        <aside class="notification-panel" id="notification-panel" aria-label="Notifications">
+          <div class="notification-heading"><div><h2>Notifications</h2><p>Updates from your store</p></div><button id="close-notifications" aria-label="Hide notifications">×</button></div>
+          <div class="notification-tabs" role="tablist" aria-label="Notification filters">
+            <button class="active" data-notification-filter="all" role="tab" aria-selected="true">All <b>6</b></button>
+            <button data-notification-filter="orders" role="tab" aria-selected="false">Orders <b>4</b></button>
+            <button data-notification-filter="messages" role="tab" aria-selected="false">Messages <b>2</b></button>
+          </div>
+          <div class="notification-list" id="notification-list"></div>
+          <div class="notification-footer">You're all caught up in this demo.</div>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-root" id="modal-root"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
