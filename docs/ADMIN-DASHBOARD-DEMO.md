@@ -4,10 +4,10 @@ This PR is intentionally scoped to the **admin dashboard UI only**.
 
 ## Demo login
 
-- Username: \`admin\`
-- Password: \`1234\`
+- Username: `admin`
+- Password: `1234`
 
-These credentials are hard-coded in \`assets/js/admin-demo.js\` for a temporary visual/interaction prototype. Anyone can inspect the public JavaScript and bypass the login. It is not authentication and must not protect real store data. Do not enter real customer information, credentials, orders, or payment data.
+These credentials are hard-coded in `assets/js/admin-demo.js` for a temporary visual/interaction prototype. Anyone can inspect the public JavaScript and bypass the login. It is not authentication and must not protect real store data. Do not enter real customer information, credentials, orders, or payment data.
 
 ## What works in this prototype
 
