@@ -4,6 +4,7 @@ VELUSH is a clothing brand project focused on a calm, refined and easy-to-use on
 
 This repository is the starting point for the VELUSH website. It includes an original brand preview and keeps the Splayd code shared with the project owner in a separate reference folder.
 
+[![Architecture diagram of velushcreative-bit/velush](https://gitdiagram.com/velushcreative-bit/velush/diagram.png)](https://gitdiagram.com/velushcreative-bit/velush?utm_source=readme&utm_medium=picture)
 [![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/velushcreative-bit/velush?utm_source=readme&utm_medium=badge)
 
 ## What is here right now?
