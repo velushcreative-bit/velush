@@ -15,6 +15,7 @@ The current preview includes:
 
 - A VELUSH wordmark treatment and responsive navigation.
 - An editorial-style homepage with a black, white and silver visual direction.
+- A separate interactive VELUSH Virtual Fashion Showroom at `showroom.html`, with a featured model, selectable side looks, swipe/drag navigation and a product-information panel.
 - A responsive campaign hero with editable HTML copy and a three-image product-photo composition.
 - Early collection categories for T-shirts, polos and everyday layers.
 - A short explanation of the VELUSH design approach.
@@ -59,11 +60,14 @@ The current wordmark is a temporary text treatment. Add the approved VELUSH logo
 ```text
 .
 ├── index.html
+├── showroom.html
 ├── assets/
 │   ├── css/
-│   │   └── styles.css
+│   │   ├── styles.css
+│   │   └── showroom.css
 │   └── js/
-│       └── main.js
+│       ├── main.js
+│       └── showroom.js
 ├── docs/
 │   ├── LAUNCH-CHECKLIST.md
 │   └── ROADMAP.md
@@ -138,3 +142,10 @@ This is an active development project. The current GitHub Pages-compatible previ
 ---
 
 **VELUSH — Premium Wear**
+
+
+## Virtual fashion showroom
+
+Open [showroom.html](showroom.html) or choose **Virtual showroom** from the homepage. The page includes a large featured editorial model, smaller selectable looks, previous/next controls, horizontal drag/swipe navigation, and a product-information panel with a VELUSH WhatsApp enquiry link.
+
+The current showroom uses CSS perspective and layered shadows for a 3D-inspired presentation; it is not a true rotatable 3D garment/model viewer. Its model photographs are temporary editorial placeholders credited on the showroom page. Replace them with VELUSH-owned or properly licensed campaign photographs, and update the product data in `assets/js/showroom.js` before publishing real prices, sizes, fabric details or accepting orders.
