@@ -8,8 +8,10 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="VELUSH — Virtual Fashion Showroom">
   <meta property="og:description" content="Explore the VELUSH wardrobe in an interactive editorial showroom.">
-  <title>Virtual Fashion Showroom — VELUSH</title>
-  <link rel="preconnect" href="https://images.unsplash.com">
+  <title>Virtual Fashion Showroom — VELUSH</title>  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap">
   <link rel="stylesheet" href="assets/css/showroom.css">
   <script src="assets/js/showroom.js" defer></script>
 </head>
@@ -45,7 +47,8 @@
           <span class="stage-live"><i></i> LOOKBOOK PREVIEW</span>
         </div>
 
-        <div class="fashion-stage" id="fashionStage">
+        <div class="fashion-stage" id="fashionStage" tabindex="0" role="region"
+          aria-roledescription="carousel" aria-label="VELUSH lookbook. Focus this area and use the left and right arrow keys to change looks.">
           <div class="stage-orbit orbit-one" aria-hidden="true"></div>
           <div class="stage-orbit orbit-two" aria-hidden="true"></div>
           <div class="stage-light" aria-hidden="true"></div>
@@ -54,8 +57,11 @@
 
           <figure class="hero-model" id="heroModel">
             <div class="model-shadow" aria-hidden="true"></div>
-            <img id="heroModelImage" src="https://images.unsplash.com/photo-1698509423497-e4bd813c89b4?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
-              alt="Editorial model photograph, sample look 01" fetchpriority="high">
+            <img id="heroModelImage" src="https://images.unsplash.com/photo-1698509423497-e4bd813c89b4?auto=format&amp;fit=crop&amp;w=1400&amp;q=85"
+              alt="Editorial sample photograph for look 01" fetchpriority="high" decoding="async">
+            <div class="image-fallback" id="imageFallback" hidden role="status">
+              This editorial image could not be loaded. Select another look to continue.
+            </div>
             <figcaption class="hero-model-caption">
               <span id="heroLookNumber">LOOK 01</span>
               <span id="heroLookName">THE EVERYDAY EDIT</span>
@@ -64,25 +70,25 @@
 
           <div class="side-models" id="sideModels" aria-label="Choose another look">
             <button class="model-thumb" type="button" data-look="1" aria-label="Show look 02">
-              <img src="https://images.unsplash.com/photo-1643308003721-aa0440f10c9b?auto=format&amp;fit=crop&amp;w=360&amp;q=75" alt="">
+              <img src="https://images.unsplash.com/photo-1643308003721-aa0440f10c9b?auto=format&amp;fit=crop&amp;w=360&amp;q=75" alt="" loading="lazy" decoding="async">
               <span>02</span>
             </button>
             <button class="model-thumb" type="button" data-look="2" aria-label="Show look 03">
-              <img src="https://images.unsplash.com/photo-1786534531690-6a63ba2686cf?auto=format&amp;fit=crop&amp;w=360&amp;q=75" alt="">
+              <img src="https://images.unsplash.com/photo-1786534531690-6a63ba2686cf?auto=format&amp;fit=crop&amp;w=360&amp;q=75" alt="" loading="lazy" decoding="async">
               <span>03</span>
             </button>
             <button class="model-thumb" type="button" data-look="3" aria-label="Show look 04">
-              <img src="https://images.unsplash.com/photo-1788500304857-256ab412295c?auto=format&amp;fit=crop&amp;w=360&amp;q=75" alt="">
+              <img src="https://images.unsplash.com/photo-1788500304857-256ab412295c?auto=format&amp;fit=crop&amp;w=360&amp;q=75" alt="" loading="lazy" decoding="async">
               <span>04</span>
             </button>
             <button class="model-thumb" type="button" data-look="4" aria-label="Show look 05">
-              <img src="https://images.unsplash.com/photo-1788500304864-724658f3e260?auto=format&amp;fit=crop&amp;w=360&amp;q=75" alt="">
+              <img src="https://images.unsplash.com/photo-1788500304864-724658f3e260?auto=format&amp;fit=crop&amp;w=360&amp;q=75" alt="" loading="lazy" decoding="async">
               <span>05</span>
             </button>
           </div>
 
           <div class="stage-hint"><span class="drag-icon" aria-hidden="true">↔</span> DRAG TO EXPLORE</div>
-          <div class="stage-index"><span id="currentLook">01</span><i></i><span>05</span></div>
+          <div class="stage-index"><span id="currentLook">01</span><i></i><span id="lookTotal">05</span></div>
         </div>
 
         <div class="stage-controls">
@@ -94,7 +100,8 @@
         </div>
       </div>
 
-      <aside class="product-panel" aria-live="polite" aria-atomic="true">
+      <aside class="product-panel" aria-label="Selected look details">
+        <p id="lookAnnouncement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
         <div class="panel-heading">
           <p class="eyebrow dark"><span></span> SELECTED LOOK</p>
           <span class="look-chip" id="lookChip">01 / 05</span>
