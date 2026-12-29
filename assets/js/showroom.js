@@ -127,6 +127,7 @@
   stage.addEventListener("pointerdown", (event) => {
     if (event.target.closest("button, a")) return;
     pointerStart = { x: event.clientX, y: event.clientY, id: event.pointerId };
+    if (stage.setPointerCapture) stage.setPointerCapture(event.pointerId);
   });
 
   stage.addEventListener("pointerup", (event) => {
