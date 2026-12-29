@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ef">
+  <meta name="description" content="Step inside the VELUSH virtual fashion showroom. Explore the editorial lookbook and discover the next VELUSH look.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VELUSH — Virtual Fashion Showroom">
+  <meta property="og:description" content="Explore the VELUSH wardrobe in an interactive editorial showroom.">
+  <title>Virtual Fashion Showroom — VELUSH</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="assets/css/showroom.css">
+  <script src="assets/js/showroom.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#showroom-main">Skip to showroom</a>
+
+  <header class="showroom-header">
+    <a class="brand" href="index.html" aria-label="VELUSH home">
+      <span class="brand-mark">V</span><span class="brand-name">VELUSH</span>
+      <span class="brand-caption">PREMIUM WEAR</span>
+    </a>
+    <nav class="showroom-nav" aria-label="Showroom navigation">
+      <a href="index.html#collections">Collections</a>
+      <a href="index.html#about">Our approach</a>
+      <a class="nav-current" href="showroom.html" aria-current="page">Virtual showroom</a>
+    </nav>
+    <a class="back-home" href="index.html">BACK TO HOME <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="showroom-main">
+    <section class="showroom-intro">
+      <p class="eyebrow"><span></span> THE VELUSH FIT ROOM / 001</p>
+      <div class="intro-line">
+        <h1>Wear your <em>identity.</em></h1>
+        <p>Explore the VELUSH lookbook. Select a model to view the look details, then drag to discover more.</p>
+      </div>
+    </section>
+
+    <section class="showroom-layout" aria-label="Interactive VELUSH fashion showroom">
+      <div class="stage-column">
+        <div class="stage-topline">
+          <span>THE EDITORIAL SHOWROOM</span>
+          <span class="stage-live"><i></i> LOOKBOOK PREVIEW</span>
+        </div>
+
+        <div class="fashion-stage" id="fashionStage">
+          <div class="stage-orbit orbit-one" aria-hidden="true"></div>
+          <div class="stage-orbit orbit-two" aria-hidden="true"></div>
+          <div class="stage-light" aria-hidden="true"></div>
+          <div class="stage-floor" aria-hidden="true"></div>
+          <p class="stage-caption">VELUSH / EVERYDAY FORM</p>
+
+          <figure class="hero-model" id="heroModel">
+            <div class="model-shadow" aria-hidden="true"></div>
+            <img id="heroModelImage" src="https://images.unsplash.com/photo-1698509423497-e4bd813c89b4?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+              alt="Editorial model photograph, sample look 01" fetchpriority="high">
+            <figcaption class="hero-model-caption">
+              <span id="heroLookNumber">LOOK 01</span>
+              <span id="heroLookName">THE EVERYDAY EDIT</span>
+            </figcaption>
+          </figure>
+
+          <div class="side-models" id="sideModels" aria-label="Choose another look">
+            <button class="model-thumb" type="button" data-look="1" aria-label="Show look 02">
+              <img src="https://images.unsplash.com/photo-1643308003721-aa0440f10c9b?auto=format&amp;fit=crop&amp;w=360&amp;q=75" alt="">
+              <span>02</span>
+            </button>
+            <button class="model-thumb" type="button" data-look="2" aria-label="Show look 03">
+              <img src="https://images.unsplash.com/photo-1786534531690-6a63ba2686cf?auto=format&amp;fit=crop&amp;w=360&amp;q=75" alt="">
+              <span>03</span>
+            </button>
+            <button class="model-thumb" type="button" data-look="3" aria-label="Show look 04">
+              <img src="https://images.unsplash.com/photo-1788500304857-256ab412295c?auto=format&amp;fit=crop&amp;w=360&amp;q=75" alt="">
+              <span>04</span>
+            </button>
+            <button class="model-thumb" type="button" data-look="4" aria-label="Show look 05">
+              <img src="https://images.unsplash.com/photo-1788500304864-724658f3e260?auto=format&amp;fit=crop&amp;w=360&amp;q=75" alt="">
+              <span>05</span>
+            </button>
+          </div>
+
+          <div class="stage-hint"><span class="drag-icon" aria-hidden="true">↔</span> DRAG TO EXPLORE</div>
+          <div class="stage-index"><span id="currentLook">01</span><i></i><span>05</span></div>
+        </div>
+
+        <div class="stage-controls">
+          <p>SELECT A LOOK <span> / </span> DISCOVER THE DETAILS</p>
+          <div class="control-buttons">
+            <button id="previousLook" class="round-control" type="button" aria-label="Previous model">←</button>
+            <button id="nextLook" class="round-control" type="button" aria-label="Next model">→</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="product-panel" aria-live="polite" aria-atomic="true">
+        <div class="panel-heading">
+          <p class="eyebrow dark"><span></span> SELECTED LOOK</p>
+          <span class="look-chip" id="lookChip">01 / 05</span>
+        </div>
+
+        <p class="product-category" id="productCategory">THE EVERYDAY EDIT / LOOKBOOK</p>
+        <h2 id="productName">Everyday Essential</h2>
+        <p class="product-description" id="productDescription">
+          A styling direction from the VELUSH wardrobe. Select another model to explore more looks.
+        </p>
+
+        <div class="price-row">
+          <span>PRICE</span>
+          <strong id="productPrice">To be confirmed</strong>
+        </div>
+
+        <div class="detail-list">
+          <div class="detail-row"><span>FABRIC</span><strong id="productFabric">Product details pending</strong></div>
+          <div class="detail-row"><span>COLOUR</span><strong id="productColour">See editorial image</strong></div>
+          <div class="detail-row"><span>SIZE</span><strong id="productSizes">Confirm availability</strong></div>
+        </div>
+
+        <p class="sample-notice">
+          <span aria-hidden="true">✳</span>
+          Editorial sample photography only. These images do not represent confirmed VELUSH stock or product specifications.
+        </p>
+
+        <a class="contact-button" id="whatsappOrder" href="https://wa.me/8801898880920" target="_blank" rel="noopener noreferrer">
+          ASK ABOUT THIS LOOK <span aria-hidden="true">↗</span>
+        </a>
+        <a class="continue-link" href="index.html#collections">EXPLORE ALL COLLECTIONS</a>
+
+        <div class="panel-footnote">
+          <span>VELUSH / PREMIUM WEAR</span>
+          <span>DESIGNED FOR EVERYDAY ELEGANCE</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="lookbook-note">
+      <div><span class="note-index">01</span><p>THE VELUSH POINT OF VIEW</p></div>
+      <h2>Good style is felt.<br><em>Not announced.</em></h2>
+      <p>This is the first interactive showroom preview. Replace the sample editorial images and placeholder product information with approved VELUSH campaign photos, prices, sizes and fabric details before taking orders.</p>
+    </section>
+  </main>
+
+  <footer class="showroom-footer">
+    <a class="footer-brand" href="index.html">VELUSH<span>PREMIUM WEAR</span></a>
+    <p>EDITORIAL PLACEHOLDER PHOTOGRAPHY: 
+      <a href="https://unsplash.com/photos/a-man-standing-in-front-of-a-white-backdrop-Nu7vtmVpzsw" target="_blank" rel="noopener noreferrer">Abdullah Ali</a>,
+      <a href="https://unsplash.com/photos/a-man-in-a-white-jacket-and-hat-XSzcTNYvbr4" target="_blank" rel="noopener noreferrer">Brian Lawson</a>,
+      <a href="https://unsplash.com/photos/man-in-black-polo-shirt-9HsgkG-_hv4" target="_blank" rel="noopener noreferrer">Victor Melo</a> and
+      <a href="https://unsplash.com/photos/man-in-navy-polo-shirt-6GJvXl1fyx0" target="_blank" rel="noopener noreferrer">Luiz Rogério Nunes</a> via Unsplash.
+    </p>
+    <span>© <span id="footerYear">2026</span> VELUSH</span>
+  </footer>
+</body>
+</html>
