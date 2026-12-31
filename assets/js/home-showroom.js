@@ -8,7 +8,7 @@
       type: "GRAPHIC T-SHIRT",
       description: "White crewneck T-shirt with a graphic chest print.",
       colour: "Off-white / White",
-      image: "assets/images/showroom/tee-one-piece.webp",
+      image: "assets/images/showroom/models/one-piece-model.webp",
       alt: "VELUSH white graphic T-shirt with One Piece chest artwork"
     },
     {
@@ -17,7 +17,7 @@
       type: "ESSENTIAL T-SHIRT",
       description: "Minimal crewneck T-shirt in a soft light-beige shade.",
       colour: "Light Beige",
-      image: "assets/images/showroom/tee-beige.webp",
+      image: "assets/images/showroom/models/beige-tee-model.webp",
       alt: "VELUSH light beige crewneck T-shirt"
     },
     {
@@ -26,7 +26,7 @@
       type: "CUBON SHIRT",
       description: "Relaxed short-sleeve button-front Cubon shirt in white.",
       colour: "White",
-      image: "assets/images/showroom/shirt-cubon-white.webp",
+      image: "assets/images/showroom/models/cubon-shirt-model.webp",
       alt: "VELUSH white short-sleeve Cubon shirt"
     },
     {
@@ -35,7 +35,7 @@
       type: "RIBBED POLO",
       description: "Textured ivory polo with a contrasting taupe collar.",
       colour: "Ivory / Taupe",
-      image: "assets/images/showroom/polo-ivory.webp",
+      image: "assets/images/showroom/models/ribbed-polo-model.webp",
       alt: "VELUSH ivory ribbed polo T-shirt with taupe collar"
     }
   ];
