@@ -1340,3 +1340,33 @@ body, .site-header, .ticker, .collections-section, .collection-art,
     transition: none !important;
   }
 }
+
+
+/* VELUSH homepage: editorial 3D showroom banner composed from four optimized image slices. */
+.hero.hero-showroom {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  color: var(--ink);
+  background: #e8e6e1;
+  overflow: hidden;
+}
+.hero-showroom-banner {
+  display: grid;
+  grid-template-columns: 262fr 263fr 263fr 262fr;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  line-height: 0;
+}
+.hero-showroom-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  align-self: start;
+}
+@media (max-width: 760px) {
+  .hero.hero-showroom { padding: 0; }
+  .hero-showroom-banner { grid-template-columns: 262fr 263fr 263fr 262fr; }
+}
