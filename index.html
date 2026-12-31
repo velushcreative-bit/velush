@@ -30,9 +30,10 @@
   <meta property="og:title" content="VELUSH — Premium Wear">
   <meta property="og:description" content="Everyday wear, considered. A new point of view on the everyday wardrobe.">
   <title>VELUSH — Premium Wear</title>
-  <link rel="preload" as="image" href="assets/images/velush-home-showroom-01.webp" type="image/webp">
+  <link rel="preload" as="image" href="assets/images/showroom/tee-one-piece.webp" type="image/webp">
   <link rel="stylesheet" href="assets/css/styles.css">
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/home-showroom.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -80,13 +81,89 @@
   </header>
 
   <main id="main">
-        <section class="hero hero-showroom" aria-label="VELUSH 3D fashion showroom preview">
-      <div class="hero-showroom-banner" role="img" aria-label="VELUSH fashion showroom preview showing a featured male model, smaller models in different outfits, and a product details panel.">
-        <img src="assets/images/velush-home-showroom-01.webp" alt="" width="262" height="489" fetchpriority="high" decoding="async">
-        <img src="assets/images/velush-home-showroom-02.webp" alt="" width="263" height="489" decoding="async">
-        <img src="assets/images/velush-home-showroom-03.webp" alt="" width="263" height="489" decoding="async">
-        <img src="assets/images/velush-home-showroom-04.webp" alt="" width="262" height="489" decoding="async">
+        <section class="hero hero-showroom" id="velush-home-showroom" aria-label="VELUSH interactive product showroom">
+      <div class="showroom-intro">
+        <p class="showroom-eyebrow"><span></span> VELUSH / THE EVERYDAY EDIT</p>
+        <h1>Wear Your <em>Identity.</em></h1>
+        <p class="showroom-intro-copy">Explore selected VELUSH pieces. Choose a product to see its colour, size and price.</p>
+        <a class="showroom-explore" href="#collections">EXPLORE COLLECTION <span aria-hidden="true">↗</span></a>
+        <div class="showroom-edition"><span>01 — 04</span><span>PREMIUM WEAR</span></div>
       </div>
+
+      <div class="showroom-stage" id="velushProductStage" aria-label="Select a VELUSH product">
+        <div class="showroom-halo showroom-halo-one" aria-hidden="true"></div>
+        <div class="showroom-halo showroom-halo-two" aria-hidden="true"></div>
+        <div class="showroom-plinth" aria-hidden="true"></div>
+        <p class="showroom-stage-kicker">SELECTED PIECES / 2027</p>
+
+        <figure class="showroom-featured-product" id="showroomFeaturedProduct">
+          <img id="showroomFeaturedImage" src="assets/images/showroom/tee-one-piece.webp"
+            alt="VELUSH white graphic T-shirt with One Piece chest artwork" width="360" height="480"
+            fetchpriority="high" decoding="async">
+          <figcaption>
+            <span id="showroomLookNumber">LOOK 01</span>
+            <span id="showroomLookType">GRAPHIC T-SHIRT</span>
+          </figcaption>
+        </figure>
+
+        <div class="showroom-product-rail" id="showroomProductRail" aria-label="Choose a product">
+          <button class="showroom-thumb is-active" type="button" data-product-index="0" aria-label="Show One Piece graphic T-shirt" aria-pressed="true">
+            <img src="assets/images/showroom/tee-one-piece.webp" alt="" width="360" height="480">
+            <span>01</span>
+          </button>
+          <button class="showroom-thumb" type="button" data-product-index="1" aria-label="Show beige T-shirt" aria-pressed="false">
+            <img src="assets/images/showroom/tee-beige.webp" alt="" width="360" height="293" loading="lazy">
+            <span>02</span>
+          </button>
+          <button class="showroom-thumb" type="button" data-product-index="2" aria-label="Show white Cubon shirt" aria-pressed="false">
+            <img src="assets/images/showroom/shirt-cubon-white.webp" alt="" width="360" height="480" loading="lazy">
+            <span>03</span>
+          </button>
+          <button class="showroom-thumb" type="button" data-product-index="3" aria-label="Show ivory ribbed polo" aria-pressed="false">
+            <img src="assets/images/showroom/polo-ivory.webp" alt="" width="360" height="480" loading="lazy">
+            <span>04</span>
+          </button>
+        </div>
+
+        <div class="showroom-stage-bottom">
+          <span><b>↔</b> DRAG TO EXPLORE</span>
+          <div class="showroom-arrows">
+            <button type="button" id="showroomPrevious" aria-label="Previous product">←</button>
+            <button type="button" id="showroomNext" aria-label="Next product">→</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="showroom-product-panel" aria-live="polite" aria-atomic="true">
+        <div class="showroom-panel-top">
+          <p class="showroom-panel-eyebrow">FEATURED LOOK</p>
+          <span id="showroomProductIndex">01 / 04</span>
+        </div>
+        <p class="showroom-product-category" id="showroomProductCategory">GRAPHIC T-SHIRT / 01</p>
+        <h2 id="showroomProductName">One Piece Graphic T-shirt</h2>
+        <p class="showroom-product-description" id="showroomProductDescription">White crewneck T-shirt with a graphic chest print.</p>
+
+        <div class="showroom-price-row">
+          <span>PRICE</span>
+          <strong id="showroomProductPrice">৳550</strong>
+        </div>
+
+        <div class="showroom-details">
+          <div><span>COLOUR</span><strong id="showroomProductColour">Off-white / White</strong></div>
+          <div><span>AVAILABLE SIZE</span><strong id="showroomAvailableSizes">L / XL</strong></div>
+        </div>
+
+        <p class="showroom-size-label">SELECT SIZE</p>
+        <div class="showroom-size-options" role="group" aria-label="Select size">
+          <button type="button" class="is-selected" data-size="L" aria-pressed="true">L</button>
+          <button type="button" data-size="XL" aria-pressed="false">XL</button>
+        </div>
+
+        <a class="showroom-order-button" id="showroomOrderLink" href="https://wa.me/8801898880920" target="_blank" rel="noopener noreferrer">
+          ORDER ON WHATSAPP <span aria-hidden="true">↗</span>
+        </a>
+        <p class="showroom-panel-note">VELUSH / PREMIUM WEAR<br>DESIGNED FOR EVERYDAY ELEGANCE.</p>
+      </aside>
     </section>
 
     <div class="ticker" aria-label="VELUSH design principles">
